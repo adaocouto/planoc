@@ -1,9 +1,9 @@
 
 <!-- NomeDoApp = "Hidratação com Plano C" -->
-<!-- AndroidVersionName = "1.15.12.25" -->
-<!-- VersionName = "1.15.12.25" -->
-<!-- AndroidVersionCode = "263591833" -->
-<!-- VersionCode = "263591833" -->
+<!-- AndroidVersionName = "1.15.12.26" -->
+<!-- VersionName = "1.15.12.26" -->
+<!-- AndroidVersionCode = "263602122" -->
+<!-- VersionCode = "263602122" -->
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -107,12 +107,12 @@
 
  .grid {
    display: grid;
-   grid-template-columns: repeat(12, 1fr);
-   gap: 16px;
+   grid-template-columns: minmax(0,1fr);
+   gap: 20px;
   }
 
  .card {
-   grid-column: span 12;
+   grid-column: 1 / -1;
    background: var(--card);
    border: 1px solid var(--border);
    border-radius: var(--radius);
@@ -121,15 +121,37 @@
   }
 
   @media (min-width: 880px) {
-  .span-6 { grid-column: span 6; }
-  .span-12 { grid-column: span 12; }
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .span-6 {grid-column:auto}
   }
 
+ .inputs + .inputs { margin-top:14px; }
  .inputs {
    display: grid;
    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
    gap: 14px;
-   margin-top: 14px;
+   margin-top: 0;
+  }
+
+  .inputs:has(#peso) {row-gap:10px}
+  @supports (grid-template-rows:subgrid) {
+   .entry-card {container-type:inline-size}
+   .inputs:has(#peso) {row-gap:0}
+   @container (width < 454px) {
+    .inputs:has(#peso)>div+div {margin-top:10px}
+   }
+   @container (454px <= width < 688px) {
+    .inputs:has(#peso)>div:last-child {margin-top:10px}
+   }
+   .inputs:has(#peso)>div {
+    display:grid;
+    grid-row:span 4;
+    grid-template-rows:subgrid;
+    row-gap:0;
+    min-width:0;
+   }
+   .inputs:has(#peso)>div>label {align-self:end}
+   .inputs:has(#peso)>div>input {align-self:stretch}
   }
 
   label {
@@ -289,6 +311,7 @@
   }
 
  .small {
+   line-height:1.5;
    font-size: 0.92rem;
    color: var(--muted);
   }
@@ -344,22 +367,6 @@
     padding: 16px;
    }
 
-  .card {
-    padding: 14px;
-   }
-
-  .section-title {
-      background: var(--accent);
-      color: #fff;
-      padding: 10px 18px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin: -18px -18px 12px;
-      border-radius: var(--radius) var(--radius) 0 0;
-    }
-
   .metric.label {
     font-size: 0.76rem;
    }
@@ -383,18 +390,29 @@
   }
 
  .section-title {
-   margin-bottom: 4px;
+   overflow-wrap:anywhere;
+   background:var(--accent);color:#fff;padding:12px 18px;
+   font-size:.88rem;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+   margin:-18px -18px 18px;
   }
+  .card-minimizable .section-title {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;overflow-wrap:anywhere}
+  .card-minimizable .section-title:focus-visible {outline:3px solid white;outline-offset:-5px}
+  .card-minimizable.is-minimized {padding-bottom:0;align-self:start}
+  .card-minimizable.is-minimized .section-title {margin-bottom:0}
+  #clinicalWarnings:not(:empty){padding-block:18px}
+  #clinicalWarnings>.warning:first-child,#clinicalReadingBody>.foot{margin-top:0}
+  #cardLeituraClinica:not(.is-minimized) #clinicalWarnings:not(:empty){padding-bottom:0}
+
 
   .section-subtitle {
-      margin: -4px 0 12px;
+      margin: 0 0 12px;
       color: var(--muted);
       font-size: 0.78rem;
       line-height: 1.25;
     }
 
   .subtitle-blank-line {
-   height: 1.25em;
+   display:none;
   }
 
   .section-subtitle-inline {
@@ -408,7 +426,7 @@
   /* Prescrições copiáveis — mesmo padrão visual do HVIso/HvNeo */
   .prescription-content{position:relative;min-width:0}
   .prescription-card{background:var(--surface)}
-  .prescription-textarea{display:block;width:100%;max-width:none;min-height:0;resize:none;overflow-y:hidden;margin:0;border:1px solid var(--functional-border);border-radius:14px;padding:14px 16px;background:var(--readonly-bg);color:var(--text);line-height:1.5;font-family:inherit;font-size:.92rem;outline:none}
+  .prescription-textarea{display:block;width:100%;max-width:none;min-height:0;resize:none;overflow-y:hidden;margin:0;border:1.5px solid var(--functional-border);border-radius:12px;padding:18px;background:var(--readonly-bg);color:var(--text);line-height:1.5;font-family:inherit;font-size:.92rem;outline:none}
   .prescription-textarea:focus{border-color:var(--focus);box-shadow:0 0 0 2px var(--accent-soft)}
   input.is-recalculated,.prescription-textarea.is-recalculated{background:var(--recalculated-bg)}
   .prescription-actions button:disabled{background:var(--disabled-bg);color:var(--muted);box-shadow:inset 0 0 0 1px var(--functional-border);cursor:default}
@@ -418,7 +436,7 @@
   .prescription-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
   .prescription-toast:empty{opacity:0;visibility:hidden;transition:none}
   .prescription-note{margin:0 0 10px;color:var(--muted);font-size:.82rem;line-height:1.4}
-  @media(max-width:560px){.prescription-textarea{min-height:0;padding:13px 14px;font-size:.9rem}}
+  @media(max-width:560px){.prescription-textarea{font-size:.9rem}}
 
   .legal-disclaimer{
       margin-top:16px;
@@ -517,7 +535,7 @@
   }
 
    .planoc-top-actions{align-items:center;justify-content:center;gap:10px;margin:14px 0 8px;flex-wrap:wrap}
-   .planoc-bottom-actions{justify-content:center;margin:18px 0 6px;gap:10px}
+   .planoc-bottom-actions{justify-content:center;margin:18px 0 0;gap:10px}
    .planoc-bottom-actions button{min-width:130px}
    .planoc-references ol{padding-left:22px;margin:0;line-height:1.6}
    .planoc-references li{margin-bottom:12px;overflow-wrap:anywhere}
@@ -535,22 +553,22 @@ body{background:var(--bg);padding:24px 16px 48px}
 .planoc-title-icon{flex:0 0 auto}
 .planoc-hero .lead{margin:10px auto 0;max-width:64ch;font-size:.92rem;line-height:1.55;text-align:center}
 .planoc-top-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:14px 0 20px}
-.planoc-top-actions .secondary{min-height:44px;border:2px solid var(--functional-border);border-radius:10px;background:var(--secondary-bg);color:var(--secondary-text);font-family:Arial,Helvetica,sans-serif;font-weight:700}
-.planoc-bottom-actions{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:18px 0 6px}
+.planoc-top-actions .secondary{min-height:44px;border:1.5px solid var(--functional-border);border-radius:10px;background:var(--secondary-bg);color:var(--secondary-text);font-family:Arial,Helvetica,sans-serif;font-weight:700}
+.planoc-bottom-actions{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:18px 0 0}
 .planoc-bottom-actions button:not(.planoc-top-arrow){flex:1;min-width:0}
 .planoc-top-arrow{box-sizing:border-box;width:48px;min-width:48px;max-width:48px;height:48px;min-height:48px;max-height:48px;flex:0 0 48px;padding:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--functional-border);border-radius:10px;background:var(--secondary-bg);color:var(--accent)}
 .planoc-top-arrow svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .planoc-bottom-actions .planoc-top-arrow{flex:0 0 48px;width:48px;min-width:48px;max-width:48px;height:48px;min-height:48px;max-height:48px}
 .prescription-actions .planoc-top-arrow{flex:0 0 48px;width:48px;min-width:48px;padding:8px}
 /* P1: apresentação do aviso de persistência, sem alterar sua condição de exibição. */
-.planoc-restored-notice:not([hidden]){display:block;margin:0 0 14px;padding:10px 12px;background:#FDE68A;color:#713F12;border:1px solid #B45309;border-radius:12px;font-size:.84rem;line-height:1.4;font-weight:400;overflow-wrap:anywhere}
+.planoc-restored-notice:not([hidden]){display:block;margin:0;padding:10px 14px;background:#FDE68A;color:#713F12;border:1px solid #B45309;border-radius:10px;font-size:.88rem;line-height:1.45;font-weight:400;overflow-wrap:anywhere}
 .planoc-result-arrow-row{display:flex;justify-content:flex-end;margin:0 0 16px;min-height:44px}
 #planocReferencias{margin-top:20px}
 #planocReferencias+.legal-disclaimer{margin-top:-10px}
 .planoc-footer-row{position:relative;min-height:48px;display:flex;align-items:center;justify-content:center;margin-top:0}
 .planoc-footer-row .signature-block{margin:0;padding:0 54px;width:100%;text-align:center;font-size:14px;line-height:1.5;color:var(--muted)}
 .planoc-footer-row .planoc-top-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%)}
-@media(max-width:560px){body{padding:24px 16px 48px}.wrap>.card:first-child{padding:14px}.planoc-hero{padding:20px}.planoc-hero .main-title-box{font-size:clamp(1.3rem,5.5vw,1.6rem)}.planoc-bottom-actions button{padding-left:7px;padding-right:7px}}
+@media(max-width:640px){.planoc-hero .main-title-box{font-size:clamp(1.3rem,5.5vw,1.6rem)}.planoc-bottom-actions button{padding-left:7px;padding-right:7px}}
 @media(max-width:380px){.planoc-top-actions{gap:7px}.planoc-top-actions .secondary{padding:10px 9px;font-size:.93rem}}
   
 
@@ -582,8 +600,8 @@ body{background:var(--bg);padding:24px 16px 48px}
 body {padding-bottom:42px;}
 .spacer-3lines {height:0!important;display:none!important;}
 .footer-version-row, .versao-rodape, .planoc-footer-row, .paraped-footer-row, .hvneo-footer-row, .hidra-footer {margin-top:12px!important;margin-bottom:0!important;}
-.signature-block strong {font-size:clamp(12px,3.5vw,14px);}
-@media(min-width:345px){.signature-block strong{white-space:nowrap;}}
+.signature-block strong {font-size:inherit;}
+
 
 .wrap{padding-bottom:0!important}.planoc-top-actions{margin-top:12px!important;margin-bottom:16px!important}.wrap > .legal-disclaimer + .legal-disclaimer {margin-top:-14px!important}
 
@@ -604,7 +622,7 @@ body {padding-bottom:42px;}
   border-radius:10px;
   background:var(--secondary-bg);
   color:var(--secondary-text);
-  border:2px solid var(--functional-border);
+  border:1.5px solid var(--functional-border);
   font-family:inherit; font-size:1rem; font-weight:700;
   white-space:nowrap;
 }
@@ -633,7 +651,7 @@ body {padding-bottom:42px;}
 /* Cores.md — correções autorizadas P1–P10, exclusivamente visuais. */
 /* P1, P2, P3, P10: campos editáveis e seletores. */
 input:not([type="checkbox"]):not([type="hidden"]), select {
-  min-height:44px; padding:9px 10px; border:2px solid var(--functional-border);
+  min-height:44px; padding:9px 10px; border:1.5px solid var(--functional-border);
   border-radius:9px; background:#F1F5F9; color:var(--text);
 }
 input:not([type="checkbox"]):not([type="hidden"]):focus, select:focus {
@@ -652,10 +670,10 @@ input[aria-invalid="true"]:focus, select[aria-invalid="true"]:focus {
   box-shadow:0 0 0 4px rgba(153,27,27,.08);
 }
 /* P4: cartões existentes. */
-.card {border:2px solid #CBD5E1; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,.07);}
+.card {overflow:hidden; border:1.5px solid #CBD5E1; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,.07);}
 /* P5: botões superiores. */
 .planoc-top-actions > #btnLimpar, .planoc-top-actions > #btnSair {
-  background:var(--secondary-bg); color:var(--secondary-text); border:2px solid var(--functional-border);
+  background:var(--secondary-bg); color:var(--secondary-text); border:1.5px solid var(--functional-border);
 }
 /* P6: ação primária. */
 .primary {background:#1A3A6B;}
@@ -674,8 +692,8 @@ input[aria-invalid="true"]:focus, select[aria-invalid="true"]:focus {
 /* P3: o gap de 20px do contêiner já separa barras e assinatura. */
 .planoc-footer-row { margin-top:0 !important; }
 /* P4 e P5: contornos especificados, inclusive em renderizadores que quantizam meios pixels. */
-.card { border-width:2px; }
-input:not([type="checkbox"]):not([type="hidden"]), select { border-width:2px; }
+.card { border-width:1.5px; }
+input:not([type="checkbox"]):not([type="hidden"]), select { border-width:1.5px; }
 /* P6: texto geral, sem sobrescrever cores semânticas locais. */
 body { color:#1E293B; }
 /* P7–P9: apenas as caixas de prescrição; cartões de resultado clínico mantidos. */
@@ -692,7 +710,6 @@ body { color:#1E293B; }
 @media(max-width:640px){.planoc-bottom-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 48px;gap:7px}.planoc-bottom-actions>button{min-width:0;min-height:44px}.planoc-bottom-actions>.planoc-top-arrow{width:48px;min-width:48px;min-height:48px}}
 /* Ajustes autorizados P03, P04, P10, P11 e E05. */
 .legal-policy-row{min-height:44px}
-@media(min-width:561px){.section-title{background:var(--accent);color:#fff;padding:10px 18px;font-size:.82rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin:-18px -18px 12px;border-radius:14px 14px 0 0}}
 .wrap>.language-flags{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 -12px}
 .language-flags button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border:2px solid transparent;border-radius:50%;background:transparent;box-sizing:border-box}
 .language-flags button[aria-pressed="true"]{border-color:#2563A8}
@@ -700,20 +717,17 @@ body { color:#1E293B; }
 .language-flags svg{display:block;width:28px;height:auto;flex:none}
 .wrap>.planoc-top-actions{margin-top:-6px!important;margin-bottom:0!important}
 .wrap>.card:not(.prescription-card){min-width:0}
-.wrap>.card:nth-child(4){padding:18px}
-.wrap>.card:nth-child(4)>.espaco-antes-titulo{display:none}
+.wrap>.entry-card{padding:18px}
+.wrap>.entry-card>.espaco-antes-titulo{display:none}
 #alertBox{position:fixed;z-index:2500;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(420px,calc(100% - 32px));margin:0;padding:12px 14px;box-shadow:0 8px 24px rgba(127,29,29,.2);white-space:pre-line;pointer-events:none}
 
 /* E10 — padrão visual CDAB, restrito à Ajuda. */
 .cdab-help-section{border:1px solid var(--functional-border);border-radius:14px;background:var(--surface);color:var(--muted);overflow:hidden}
 .cdab-help-section>summary{list-style:none;cursor:pointer;position:relative;padding:11px 38px 11px 13px;font-size:.78rem;font-weight:700;color:var(--muted);user-select:none}
 .cdab-help-section>summary::-webkit-details-marker{display:none}.cdab-help-section>summary:after{content:'＋';position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--accent)}.cdab-help-section[open]>summary:after{content:'−'}
-.cdab-help-body{padding:14px;border-top:1px solid var(--border);line-height:1.65;overflow-wrap:anywhere;font-size:.96rem;color:#1E293B}
+.cdab-help-body{padding:11px 13px 12px;border-top:1px solid var(--border);line-height:1.5;overflow-wrap:anywhere;font-size:.96rem;color:#1E293B}
 .cdab-help-body h2{font-size:1.15rem;color:#1A3A6B;line-height:1.3;margin:4px 0 16px}.cdab-help-body h3{font-size:1rem;color:#1A3A6B;margin:16px 0 8px}.cdab-help-body p{margin:0 0 1em;text-align:left}
 .cdab-help-body ol{padding-left:24px;margin:0 0 14px}.cdab-help-body li{padding:4px 0}.cdab-help-body a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}.cdab-help-body a:focus-visible,#planocHelp summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.cdab-help-refs{display:flex;flex-wrap:wrap;gap:10px}.cdab-help-refs a{min-width:32px;display:inline-flex;align-items:center;justify-content:center;min-height:44px}
-/* E13 — rolagem contínua nas superfícies elegíveis; editores mantêm pan nativo. */
-.wrap :where(div,section,article,header,footer,nav,details,summary,p,h1,h2,h3,h4,ol,ul,li,label,button,pre,a):not(:is(.table-wrap,[data-independent-horizontal-scroll],[contenteditable]:not([contenteditable="false"]))):not(:is(.table-wrap,[data-independent-horizontal-scroll],[contenteditable]:not([contenteditable="false"])) *):not(:has(input,textarea,select,[contenteditable]:not([contenteditable="false"]),.table-wrap,[data-independent-horizontal-scroll])){touch-action:pan-x pinch-zoom;}
-.planoc-gesture-active{scroll-behavior:auto!important;scroll-snap-type:none!important;overflow-anchor:none;}
 #planocHelpIndex{user-select:none;-webkit-user-select:none;}
 #planocHelpActions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin:1em 0 4px;}
 #planocHelpActions button{min-height:44px;text-align:center;}
@@ -754,6 +768,27 @@ input[type="checkbox"]:disabled{background:var(--disabled-bg);color:var(--muted)
 button:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 button:disabled,input:disabled,select:disabled,textarea:disabled{background:var(--disabled-bg);color:var(--muted);border-color:var(--functional-border);opacity:1}
 .legal-disclaimer>summary:focus-visible{outline-offset:-3px}
+.legal-disclaimer>summary,.cdab-help-section>summary{min-height:44px;line-height:1.45}
+.age-choice{container-type:inline-size;display:grid}
+.age-choice>span{display:none}
+@container (max-width: 14rem){
+ .age-choice>#faixa,.age-choice>span{grid-area:1/1;align-self:stretch;min-width:0}
+ .age-choice>#faixa:has(+span:not(:empty)){text-indent:-9999px}
+ #faixa option{text-indent:0}
+ .age-choice>span:not(:empty){display:block;align-self:center;position:relative;pointer-events:none;padding:10px 32px 10px 11px;line-height:1.35;overflow-wrap:anywhere}
+}
+#planocExternalConfirm button{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+#planocExternalConfirm{overflow-wrap:anywhere}
+.checkline{min-height:24px}
+.prescription-actions button,.signature-block,.legal-bars-group,.entry-card {overflow-wrap:anywhere}
+@media(max-width:280px) {
+ .planoc-bottom-actions {grid-template-columns:minmax(0,1fr) 48px}
+ #btnCalcularRodape {grid-column:1/-1}
+ .prescription-actions {flex-direction:column;align-items:flex-end}
+ .prescription-actions button:not(.planoc-top-arrow) {width:100%;flex:auto}
+ .planoc-top-actions>#btnSair {white-space:normal;overflow-wrap:anywhere}
+}
+
 </style>
 </head>
 <body>
@@ -765,10 +800,10 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{background:var(
 <div class="planoc-hero"><h1 class="main-title-box"><span class="planoc-title-icon" aria-hidden="true">💧</span><span data-android-text="[[0,&quot;ui_628_3&quot;]]">Hidratação Venosa com o Plano C na desidratação</span></h1><p class="lead" data-android-text="[[0,&quot;ui_628_4&quot;]]">Ferramenta de apoio ao manejo da desidratação grave, baseada nos protocolos brasileiros do Plano C.</p></div>
    <div class="actions planoc-top-actions"><button class="secondary" type="button" id="btnLimpar" data-android-text="[[0,&quot;ui_630_5&quot;]]">Limpar dados</button>
       <button class="secondary" id="btnSair" type="button" data-android-text="[[0,&quot;ui_631_6&quot;]]">Sair</button></div>
-   <div class="card">
+   <div id="planocRestoredNotice" class="planoc-restored-notice" role="status" hidden data-android-text="[[0,&quot;ui_633_7&quot;]]">Confirme as informações antes de utilizar os resultados dos dados e resultados anteriores que foram recuperados.</div>
+   <div class="card entry-card">
     <div class="espaco-antes-titulo" aria-hidden="true"></div>
 
-   <div id="planocRestoredNotice" class="planoc-restored-notice" role="status" hidden data-android-text="[[0,&quot;ui_633_7&quot;]]">Confirme as informações antes de utilizar os resultados dos dados e resultados anteriores que foram recuperados.</div>
    <div class="inputs">
     <div>
      <label for="peso" data-android-text="[[0,&quot;ui_636_8&quot;]]">Peso (kg)</label>
@@ -777,11 +812,11 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{background:var(
     </div>
     <div>
      <label for="faixa" data-android-text="[[0,&quot;ui_641_9&quot;]]">Faixa etária para a fase de expansão</label>
-     <select id="faixa" aria-describedby="faixaError" aria-invalid="false">
+     <div class="age-choice"><select id="faixa" aria-describedby="faixaError" aria-invalid="false">
       <option value="" disabled hidden data-android-text="[[0,&quot;ui_643_10&quot;]]">Selecione</option>
       <option value="lt1" selected data-android-text="[[0,&quot;ui_644_11&quot;]]">Menor de 1 ano</option>
       <option value="ge1" data-android-text="[[0,&quot;ui_645_12&quot;]]">1 ano ou mais</option>
-     </select>
+     </select><span aria-hidden="true"></span></div>
      <div id="faixaError" class="field-error" role="alert" hidden></div>
     </div>
     <div>
@@ -807,7 +842,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{background:var(
 <div class="alert" id="alertBox" role="alert" aria-live="polite"></div>
   </div>
 
-  <div class="grid" id="resultados" style="margin-top:16px; display:none;">
+  <div class="grid" id="resultados" style="display:none;">
    <div class="card span-6 prescription-card">
     <h2 class="section-title" data-android-text="[[0,&quot;ui_674_24&quot;]]">Fase de Expansão</h2>
     <div class="prescription-content">
@@ -872,7 +907,7 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{background:var(
   </div>
 
    <div class="legal-bars-group">
-    <details id="planocHelp" class="cdab-help-section"><summary id="planocHelpSummary" data-planoc-help-text="help_title" data-android-text='[[0,"help_title"]]'>Ajuda</summary><div class="cdab-help-body"><div id="planocHelpIndex"><h2  data-planoc-help-text="help_index" data-android-text='[[0,"help_index"]]'>Índice</h2><ol><li><a href="#planocHelpTopic1" data-help-topic="1" data-planoc-help-text="help_heading_1" data-android-text='[[0,"help_heading_1"]]'>Finalidade</a></li><li><a href="#planocHelpTopic2" data-help-topic="2" data-planoc-help-text="help_heading_2" data-android-text='[[0,"help_heading_2"]]'>Como utilizar</a></li><li><a href="#planocHelpTopic3" data-help-topic="3" data-planoc-help-text="help_heading_3" data-android-text='[[0,"help_heading_3"]]'>Expansão</a></li><li><a href="#planocHelpTopic4" data-help-topic="4" data-planoc-help-text="help_heading_4" data-android-text='[[0,"help_heading_4"]]'>Manutenção e reposição</a></li><li><a href="#planocHelpTopic5" data-help-topic="5" data-planoc-help-text="help_heading_5" data-android-text='[[0,"help_heading_5"]]'>Interpretação dos resultados</a></li><li><a href="#planocHelpTopic6" data-help-topic="6" data-planoc-help-text="help_heading_6" data-android-text='[[0,"help_heading_6"]]'>Limitações</a></li><li><a href="#planocHelpTopic7" data-help-topic="7" data-planoc-help-text="help_heading_7" data-android-text='[[0,"help_heading_7"]]'>Referências</a></li></ol></div><article id="planocHelpArticle" hidden><section id="planocHelpTopic1" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_1" data-android-text='[[0,"help_heading_1"]]'>Finalidade</h2><p data-planoc-help-text="help_body_1" data-android-text='[[0,"help_body_1"]]'>O PlanoC é uma ferramenta de apoio ao tratamento endovenoso da desidratação grave por diarreia, já diagnosticada clinicamente, em estabelecimento de saúde. A fase de expansão segue o esquema internacional do Plano C descrito pela Organização Mundial da Saúde (OMS) e adotado pelo Ministério da Saúde do Brasil. Para manutenção e reposição, o aplicativo utiliza o protocolo brasileiro (seção C.1). Os limites de entrada, a forma de contabilizar perdas adicionais e a organização das prescrições são adaptações operacionais próprias do aplicativo, não recomendações independentes da OMS ou do Ministério. O aplicativo não diagnostica desidratação nem prescreve automaticamente para outras causas.</p></section><section id="planocHelpTopic2" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_2" data-android-text='[[0,"help_heading_2"]]'>Como utilizar</h2><p data-planoc-help-text="help_body_2" data-android-text='[[0,"help_body_2"]]'>Informe o peso em kg e selecione a faixa etária. Informe as perdas contínuas adicionais em mL/24 h, se houver. Marque a opção de início cauteloso quando pertinente e confirme a diurese estabelecida antes de incluir potássio. Confira todos os campos e toque em Calcular. Revise a prescrição e utilize Copiar Prescrição somente após conferência clínica. Os limites operacionais atuais do aplicativo são 1 a 100 kg e 0 a 2.000 mL/24 h de perdas adicionais; não são limites clínicos universais.</p><p data-planoc-help-text="error_weight" data-android-text='[[0,"error_weight"]]'>Informe um peso válido em kg.</p><p data-planoc-help-text="error_losses" data-android-text='[[0,"error_losses"]]'>Informe perdas contínuas adicionais válidas.</p><p data-planoc-help-text="error_age" data-android-text='[[0,"error_age"]]'>Selecione uma faixa etária válida.</p><p data-planoc-help-text="error_recover_special" data-android-text='[[0,"error_recover_special"]]'>Confirme a opção “Recém-nascido ou menor de 5 anos com cardiopatia grave”.</p><p data-planoc-help-text="error_recover_diuresis" data-android-text='[[0,"error_recover_diuresis"]]'>Confirme a opção “Diurese estabelecida”.</p></section><section id="planocHelpTopic3" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_3" data-android-text='[[0,"help_heading_3"]]'>Expansão</h2><p data-planoc-help-text="help_body_3" data-android-text='[[0,"help_body_3"]]'>OMS (manual de 2005): expansão habitual de 100 mL/kg, dividida em 30 e 70 mL/kg, preferencialmente com Ringer lactato; SF 0,9% é alternativa quando o Ringer não está disponível. Os tempos são, respectivamente, 1 e 5 horas em menores de 1 ano e 30 minutos e 2 horas e 30 minutos a partir de 1 ano. Ministério da Saúde: adota o mesmo esquema de volumes e tempos, admite SF 0,9% ou Ringer lactato e prevê início com 10 mL/kg para recém-nascidos ou menores de 5 anos com cardiopatia grave. Aplicativo: na opção de início cauteloso, exibe somente o volume inicial de 10 mL/kg, usando o tempo da primeira etapa habitual da faixa etária para calcular a velocidade; esse tempo é uma escolha operacional do cálculo, não uma duração específica definida pelo protocolo brasileiro para o início cauteloso. A repetição da primeira etapa prevista pela OMS quando o pulso radial permanece muito fraco ou ausente e as infusões subsequentes após início cauteloso dependem de reavaliação clínica; não são calculadas automaticamente.</p></section><section id="planocHelpTopic4" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_4" data-android-text='[[0,"help_heading_4"]]'>Manutenção e reposição</h2><p data-planoc-help-text="help_body_4" data-android-text='[[0,"help_body_4"]]'>Ministério da Saúde (seção C.1): a manutenção de 24 horas utiliza a regra de Holliday–Segar (100 mL/kg nos primeiros 10 kg, 50 mL/kg nos 10 kg seguintes e 20 mL/kg para o peso excedente a 20 kg), com teto brasileiro de 2.000 mL para a solução base. O protocolo nacional estabelece SG 5% e SF 0,9% na relação 4:1 para manutenção e 1:1 para reposição, iniciada com 50 mL/kg/dia e ajustada às perdas. Também especifica KCl 10% na manutenção, 2 mL por 100 mL de solução base. Essas composições não são o esquema de expansão da OMS. Aplicativo: soma as perdas adicionais informadas à estimativa inicial de reposição, como convenção de cálculo, e só inclui o potássio quando a opção de diurese estabelecida está marcada. Reavalie as perdas para evitar dupla contabilização; confirme função renal, eletrólitos e indicação antes de administrar potássio.</p></section><section id="planocHelpTopic5" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_5" data-android-text='[[0,"help_heading_5"]]'>Interpretação dos resultados</h2><p data-planoc-help-text="help_body_5" data-android-text='[[0,"help_body_5"]]'>Na desidratação grave por diarreia, iniciar pela expansão, com reavaliação contínua. Oferecer SRO assim que a criança puder beber, inclusive durante a hidratação venosa. Após a expansão, se a via venosa ainda estiver indicada, o protocolo brasileiro prevê manutenção e reposição no mesmo período de 24 horas, ajustadas às perdas e à evolução clínica. A hidratação diária inicial sem expansão é uma apresentação combinada do aplicativo: já soma manutenção e reposição, não inclui o volume de expansão e substitui a apresentação separada; não somar esse quadro a nenhuma das duas prescrições separadas. O período de 24 horas refere-se a essa fase, não a uma obrigação de completar todo o volume no primeiro dia de internação. Reavalie continuamente a necessidade de líquidos, perdas e via de administração. Suspenda a hidratação venosa quando a criança conseguir manter-se hidratada com SRO. Não repita automaticamente a expansão ou a reposição inicial em dias subsequentes.</p><p data-planoc-help-text="help_body_5_stages" data-android-text='[[0,"help_body_5_stages"]]'>Adaptação operacional do aplicativo, não uma recomendação da OMS ou do Ministério da Saúde: nas prescrições de manutenção, reposição e hidratação diária inicial, os volumes de cada solução correspondem a uma etapa, não ao total de 24 horas. O volume diário é dividido em etapas iguais para limitar o volume final de cada etapa a 500 mL. O intervalo entre as etapas é 24 horas dividido pelo número de etapas; a velocidade corresponde ao volume final diário dividido por 24 horas. Confira os volumes e a velocidade antes de utilizar a prescrição.</p></section><section id="planocHelpTopic6" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_6" data-android-text='[[0,"help_heading_6"]]'>Limitações</h2><p data-planoc-help-text="help_body_6" data-android-text='[[0,"help_body_6"]]'>A composição exibida é a do Plano C e não uma recomendação universal de manutenção pediátrica. Individualize o tratamento diante de alterações eletrolíticas, disfunção renal, cardiopatia, desnutrição grave, sepse ou outras situações especiais. Acompanhe diurese, glicemia, eletrólitos e balanço hídrico. A decisão clínica permanece com o profissional assistente. A diretriz de manutenção intravenosa da AAP publicada em 2018 recomenda soluções isotônicas na população abrangida (28 dias a 18 anos). Ela exclui, entre outros grupos, neonatos com menos de 28 dias ou em UTI neonatal, crianças com cardiopatia, disfunção renal ou diarreia aquosa volumosa. Essa referência não fundamenta a composição específica de manutenção e reposição do Plano C.</p></section><section id="planocHelpTopic7" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_7" data-android-text='[[0,"help_heading_7"]]'>Referências</h2><ul><li><a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-do-paciente/view" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_1" data-android-text='[[0,"help_reference_1"]]'>Ministério da Saúde do Brasil — Manejo do paciente com diarreia: avaliação do estado do paciente. Seções C.1 e C.2 (protocolo brasileiro de expansão, manutenção e reposição).</a></li><li><a href="https://www.who.int/publications/i/item/9241593180" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_4" data-android-text='[[0,"help_reference_4"]]'>Organização Mundial da Saúde — The treatment of diarrhoea: a manual for physicians and other senior health workers. 4ª revisão, 2005 (Plano C, seção 4.4.1; esquema internacional de reidratação).</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/13431307/" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_2" data-android-text='[[0,"help_reference_2"]]'>Holliday e Segar — The maintenance need for water in parenteral fluid therapy. Pediatrics, 1957;19:823–832 (artigo original da fórmula de manutenção; PMID 13431307).</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30478247/" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_3" data-android-text='[[0,"help_reference_3"]]'>AAP — Clinical Practice Guideline: Maintenance Intravenous Fluids in Children. Pediatrics, 2018;142:e20183083 (contexto de segurança da manutenção, não fonte da composição brasileira).</a></li></ul></section><div id="planocHelpActions"><button type="button" id="planocHelpBack" class="secondary" data-planoc-help-text="help_back" data-android-text='[[0,"help_back"]]'>Voltar</button><button id="planocHelpIndexButton" class="secondary" type="button" data-planoc-help-text="help_index_button" data-android-text='[[0,"help_index_button"]]'>Índice</button></div></article></div></details>
+    <details id="planocHelp" class="cdab-help-section"><summary id="planocHelpSummary" data-planoc-help-text="help_title" data-android-text='[[0,"help_title"]]'>Ajuda</summary><div class="cdab-help-body"><div id="planocHelpIndex"><h2  data-planoc-help-text="help_index" data-android-text='[[0,"help_index"]]'>Índice</h2><ol><li><a href="#planocHelpTopic1" data-help-topic="1" data-planoc-help-text="help_heading_1" data-android-text='[[0,"help_heading_1"]]'>Finalidade</a></li><li><a href="#planocHelpTopic2" data-help-topic="2" data-planoc-help-text="help_heading_2" data-android-text='[[0,"help_heading_2"]]'>Como utilizar</a></li><li><a href="#planocHelpTopic3" data-help-topic="3" data-planoc-help-text="help_heading_3" data-android-text='[[0,"help_heading_3"]]'>Expansão</a></li><li><a href="#planocHelpTopic4" data-help-topic="4" data-planoc-help-text="help_heading_4" data-android-text='[[0,"help_heading_4"]]'>Manutenção e reposição</a></li><li><a href="#planocHelpTopic5" data-help-topic="5" data-planoc-help-text="help_heading_5" data-android-text='[[0,"help_heading_5"]]'>Interpretação dos resultados</a></li><li><a href="#planocHelpTopic6" data-help-topic="6" data-planoc-help-text="help_heading_6" data-android-text='[[0,"help_heading_6"]]'>Limitações</a></li><li><a href="#planocHelpTopic7" data-help-topic="7" data-planoc-help-text="help_heading_7" data-android-text='[[0,"help_heading_7"]]'>Referências</a></li></ol></div><article id="planocHelpArticle" hidden><section id="planocHelpTopic1" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_1" data-android-text='[[0,"help_heading_1"]]'>Finalidade</h2><p data-planoc-help-text="help_body_1" data-android-text='[[0,"help_body_1"]]'>O PlanoC auxilia profissionais de saúde no tratamento intravenoso da desidratação grave por diarreia, após diagnóstico clínico em um serviço de saúde. A expansão busca restaurar a circulação. A manutenção cobre as necessidades habituais de água e a reposição compensa as perdas que continuam durante o tratamento.</p><p data-planoc-help-text="help_body_1_scope" data-android-text='[[0,"help_body_1_scope"]]'>A expansão habitual segue o Plano C da Organização Mundial da Saúde (OMS). A manutenção e a reposição seguem a seção C.1 do protocolo brasileiro. O aplicativo não classifica a desidratação nem determina o tratamento de outras causas de choque.</p></section><section id="planocHelpTopic2" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_2" data-android-text='[[0,"help_heading_2"]]'>Como utilizar</h2><p data-planoc-help-text="help_body_2" data-android-text='[[0,"help_body_2"]]'>Informe o peso em kg (1 a 100, até três casas decimais) e selecione a idade. A faixa etária determina o tempo de expansão. Em menores de 1 ano com mais de 12 kg, confira o peso e a faixa selecionada. Esse limite serve para conferência, sem definir o estado nutricional.</p><p data-planoc-help-text="help_body_2_use" data-android-text='[[0,"help_body_2_use"]]'>Registre as perdas adicionais em mL por 24 horas (0 a 2.000, em números inteiros). Use zero quando não houver volume extra. Confira as opções de início cauteloso e de diurese, inclusive ao recuperar dados. Os limites de entrada são operacionais.</p><p data-planoc-help-text="help_body_2_navigation" data-android-text='[[0,"help_body_2_navigation"]]'>Toque em Calcular para ir aos resultados. Revise cada quadro antes de usar Copiar Prescrição. Os avisos levam ao tópico correspondente. Voltar retorna à origem e Índice mostra todos os tópicos. Ao iniciar outro atendimento, limpe os dados anteriores.</p><p data-planoc-help-text="help_body_2_review" data-android-text='[[0,"help_body_2_review"]]'>Ao conferir os dados, verifique os seguintes itens.</p><p data-planoc-help-text="error_weight" data-android-text='[[0,"error_weight"]]'>Informe um peso válido em kg.</p><p data-planoc-help-text="error_losses" data-android-text='[[0,"error_losses"]]'>Informe perdas contínuas adicionais válidas.</p><p data-planoc-help-text="error_age" data-android-text='[[0,"error_age"]]'>Selecione uma faixa etária válida.</p><p data-planoc-help-text="error_recover_special" data-android-text='[[0,"error_recover_special"]]'>Confirme a opção “Recém-nascido ou menor de 5 anos com cardiopatia grave”.</p><p data-planoc-help-text="error_recover_diuresis" data-android-text='[[0,"error_recover_diuresis"]]'>Confirme a opção “Diurese estabelecida”.</p></section><section id="planocHelpTopic3" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_3" data-android-text='[[0,"help_heading_3"]]'>Expansão</h2><p data-planoc-help-text="help_body_3" data-android-text='[[0,"help_body_3"]]'>Na expansão habitual, a OMS orienta 100 mL/kg em duas etapas. Prefere Ringer lactato e admite soro fisiológico (SF) a 0,9% se o Ringer estiver indisponível. O Ministério da Saúde admite ambas as soluções. Multiplique o peso em kg pelo volume em mL/kg de cada etapa e divida o resultado pela duração em horas para obter a velocidade em mL/h.</p><p data-planoc-help-text="help_body_3_time" data-android-text='[[0,"help_body_3_time"]]'>Antes de 1 ano, administre 30 mL/kg em 1 hora e 70 mL/kg em 5 horas. A partir de 1 ano, os mesmos volumes correspondem a 30 minutos e 2 horas e 30 minutos. Reavalie a perfusão. A OMS prevê repetir a primeira etapa uma vez se o pulso radial permanecer muito fraco ou ausente. O aplicativo não soma essa repetição.</p><p data-planoc-help-text="help_body_3_caution" data-android-text='[[0,"help_body_3_caution"]]'>Para recém-nascidos ou menores de 5 anos com cardiopatia grave, o Ministério orienta começar com 10 mL/kg. Nessa opção, o PlanoC calcula apenas o primeiro volume. Para estimar a velocidade, usa o tempo da primeira etapa habitual da idade. O Ministério não especifica esse tempo para o início cauteloso. Confirme a duração individualmente e reavalie antes de decidir os próximos volumes.</p></section><section id="planocHelpTopic4" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_4" data-android-text='[[0,"help_heading_4"]]'>Manutenção e reposição</h2><p data-planoc-help-text="help_body_4" data-android-text='[[0,"help_body_4"]]'>A manutenção de 24 horas segue a regra de Holliday–Segar. Some 100 mL/kg para os primeiros 10 kg, 50 mL/kg para os 10 kg seguintes e 20 mL/kg para o peso acima de 20 kg. O protocolo brasileiro limita a base a 2.000 mL, com quatro partes de soro glicosado (SG) a 5% para uma de SF a 0,9%.</p><p data-planoc-help-text="help_body_4_k" data-android-text='[[0,"help_body_4_k"]]'>Com diurese confirmada, o aplicativo acrescenta 2 mL de cloreto de potássio (KCl) a 10% por 100 mL de base. Assim, 2.000 mL de base mais 40 mL de KCl totalizam 2.040 mL. Sem confirmação, o cálculo usa zero de KCl. A diurese isolada não garante segurança. Verifique indicação, função renal, potássio sérico, diluição e velocidade de infusão.</p><p data-planoc-help-text="help_body_4_losses" data-android-text='[[0,"help_body_4_losses"]]'>Para reposição, o Ministério orienta iniciar com 50 mL/kg por dia e ajustar às perdas. Use partes iguais de SG a 5% e SF a 0,9%. O PlanoC soma à estimativa inicial apenas o volume informado como adicional. Por exemplo, para 10 kg e 100 mL extras, calcula 500 + 100 = 600 mL em 24 horas. Registrar como extra uma perda já contemplada duplica sua contagem.</p></section><section id="planocHelpTopic5" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_5" data-android-text='[[0,"help_heading_5"]]'>Interpretação dos resultados</h2><p data-planoc-help-text="help_body_5" data-android-text='[[0,"help_body_5"]]'>Comece pela expansão e reavalie continuamente. Ofereça solução de reidratação oral (SRO) assim que a criança puder beber, mesmo durante a infusão. Suspenda a via intravenosa quando a criança conseguir manter a hidratação com SRO. O Ministério orienta observar o paciente por pelo menos 6 horas e reavaliar qual plano seguir.</p><p data-planoc-help-text="help_body_5_stages" data-android-text='[[0,"help_body_5_stages"]]'>Após a expansão, se a via intravenosa ainda for necessária, manutenção e reposição cobrem as mesmas 24 horas. O quadro de hidratação diária inicial já reúne ambas e exclui a expansão. Use o quadro combinado ou os dois separados. Somá-los duplicaria volumes. As 24 horas contam a partir dessa fase. Não repita automaticamente o esquema no dia seguinte.</p><p data-planoc-help-text="help_body_5_split" data-android-text='[[0,"help_body_5_split"]]'>Os componentes de cada prescrição de 24 horas são volumes por etapa. Para limitar cada etapa a 500 mL e manter intervalos em horas inteiras, o aplicativo escolhe o menor número suficiente entre 1, 2, 3, 4, 6, 8, 12 e 24. Divide cada componente por esse número. O intervalo é 24 horas dividido pelo número de etapas. A velocidade é o volume final diário, incluindo o KCl quando indicado, dividido por 24 horas.</p><p data-planoc-help-text="help_body_5_rate" data-android-text='[[0,"help_body_5_rate"]]'>Por exemplo, 1.200 mL em 24 horas correspondem a três etapas de 400 mL, cada uma por 8 horas, a 50 mL/h. Confira a precisão do preparo e os arredondamentos. Acima de 999 mL/h, o aplicativo solicita atenção à velocidade. Confira os limites do equipamento e o acesso venoso. A capacidade varia conforme o modelo.</p></section><section id="planocHelpTopic6" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_6" data-android-text='[[0,"help_heading_6"]]'>Limitações</h2><p data-planoc-help-text="help_body_6" data-android-text='[[0,"help_body_6"]]'>A composição exibida é a do Plano C e não uma recomendação universal de manutenção pediátrica. Individualize o tratamento diante de alterações eletrolíticas, disfunção renal, cardiopatia, desnutrição grave, sepse ou outras situações especiais. Acompanhe diurese, glicemia, eletrólitos e balanço hídrico. A decisão clínica permanece com o profissional assistente. A diretriz de manutenção intravenosa da AAP publicada em 2018 recomenda soluções isotônicas na população abrangida (28 dias a 18 anos). Ela exclui, entre outros grupos, neonatos com menos de 28 dias ou em UTI neonatal, crianças com cardiopatia, disfunção renal ou diarreia aquosa volumosa. Essa referência não fundamenta a composição específica de manutenção e reposição do Plano C.</p><p data-planoc-help-text="help_body_6_scope" data-android-text='[[0,"help_body_6_scope"]]'>Acima de 40 kg, o aplicativo destaca o peso para revisão dos volumes calculados por kg. A decisão depende da perfusão, do balanço hídrico e das perdas observadas. O peso isolado não determina a necessidade real de líquidos.</p></section><section id="planocHelpTopic7" hidden><h2 tabindex="-1" data-planoc-help-text="help_heading_7" data-android-text='[[0,"help_heading_7"]]'>Referências</h2><ul><li><a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-do-paciente/view" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_1" data-android-text='[[0,"help_reference_1"]]'>Ministério da Saúde do Brasil — Manejo do paciente com diarreia: avaliação do estado do paciente. Seções C.1 e C.2 (protocolo brasileiro de expansão, manutenção e reposição).</a></li><li><a href="https://www.who.int/publications/i/item/9241593180" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_4" data-android-text='[[0,"help_reference_4"]]'>Organização Mundial da Saúde — The treatment of diarrhoea: a manual for physicians and other senior health workers. 4ª revisão, 2005 (Plano C, seção 4.4.1; esquema internacional de reidratação).</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/13431307/" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_2" data-android-text='[[0,"help_reference_2"]]'>Holliday e Segar — The maintenance need for water in parenteral fluid therapy. Pediatrics, 1957;19:823–832 (artigo original da fórmula de manutenção; PMID 13431307).</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/30478247/" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_3" data-android-text='[[0,"help_reference_3"]]'>AAP — Clinical Practice Guideline: Maintenance Intravenous Fluids in Children. Pediatrics, 2018;142:e20183083 (contexto de segurança da manutenção, não fonte da composição brasileira).</a></li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK154434/bin/ch5-fs1.pdf" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_5" data-android-text='[[0,"help_reference_5"]]'>OMS — Pocket Book of Hospital Care for Children, 2ª edição, 2013. Quadro 13. Etapas e reavaliação no Plano C.</a></li><li><a href="https://www.rch.org.au/clinicalguide/guideline_index/hypokalaemia/" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_6" data-android-text='[[0,"help_reference_6"]]'>Royal Children’s Hospital Melbourne — Hypokalaemia. Segurança e monitorização do potássio intravenoso.</a></li><li><a href="https://www.fresenius-kabi.com/en-ca/products/infusion-technology/agilia-large-volume-pump" target="_blank" rel="noopener noreferrer" data-planoc-help-text="help_reference_7" data-android-text='[[0,"help_reference_7"]]'>Fresenius Kabi — Agilia Large Volume Pump. Exemplo de especificação técnica de vazão, sem indicação de uso clínico.</a></li></ul></section><div id="planocHelpActions"><button type="button" id="planocHelpBack" class="secondary" data-planoc-help-text="help_back" data-android-text='[[0,"help_back"]]'>Voltar</button><button id="planocHelpIndexButton" class="secondary" type="button" data-planoc-help-text="help_index_button" data-android-text='[[0,"help_index_button"]]'>Índice</button></div></article></div></details>
     <details class="legal-disclaimer legal-disclaimer-collapsible planoc-references" id="planocReferencias"><summary data-android-text="[[0,&quot;ui_738_71&quot;]]">Referências</summary><div class="legal-disclaimer-content"><ol>
    <li data-android-text="[[0,&quot;ui_739_72&quot;],[1,&quot;ui_739_74&quot;],[2,&quot;ui_739_75&quot;]]">BRASIL. Ministério da Saúde. <em data-android-text="[[0,&quot;ui_739_73&quot;]]">Manejo do paciente com diarreia: avaliação do estado do paciente</em>. Disponível em: <a href="https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/svsa/doencas-diarreicas-agudas/manejo-do-paciente-com-diarreia-avaliacao-do-estado-do-paciente/view" target="_blank" rel="noopener noreferrer" data-android-text='[[0,"reference_ministry_link"]]'>publicação oficial do Ministério da Saúde</a>. Acesso em: 13 dez. 2026.</li>
    <li data-android-text="[[0,&quot;ui_740_76&quot;],[1,&quot;ui_740_78&quot;],[2,&quot;ui_740_79&quot;]]">WORLD HEALTH ORGANIZATION. <em data-android-text="[[0,&quot;ui_740_77&quot;]]">The treatment of diarrhoea: a manual for physicians and other senior health workers</em>. 4. ed. Geneva: World Health Organization, 2005. Disponível em: <a href="https://www.who.int/publications/i/item/9241593180" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9241593180</a>. Acesso em: 16 dez. 2026.</li>
@@ -889,11 +924,11 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{background:var(
 <a class="legal-disclaimer legal-policy-row" id="privacyPolicyLink" href="https://adaocouto.github.io/pp/?lang=pt-BR" rel="noopener noreferrer"><span data-android-text="[[0,&quot;ui_750_86&quot;]]">Política de Privacidade</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg></a>
 <a class="legal-disclaimer legal-policy-row" id="termsPolicyLink" href="https://adaocouto.github.io/ts/?lang=pt-BR" rel="noopener noreferrer"><span data-android-text="[[0,&quot;ui_751_87&quot;]]">Termos de Serviço</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/></svg></a>
     </div><!-- fim das barras legais -->
-<div class="planoc-footer-row"><div class="signature-block"><strong data-android-text="[[0,&quot;ui_753_88&quot;]]">Desenvolvido por Adão L. L. Couto</strong><br><span class="version-name">1.15.12.25</span></div><button type="button" class="planoc-top-arrow" aria-label="Voltar ao início" title="Voltar ao início" data-android-text="[[&quot;title&quot;,&quot;ui_753_89&quot;],[&quot;aria-label&quot;,&quot;ui_753_90&quot;]]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+<div class="planoc-footer-row"><div class="signature-block"><strong data-android-text="[[0,&quot;ui_753_88&quot;]]">Desenvolvido por Adão L. L. Couto</strong><br><span class="version-name">1.15.12.26</span></div><button type="button" class="planoc-top-arrow" aria-label="Voltar ao início" title="Voltar ao início" data-android-text="[[&quot;title&quot;,&quot;ui_753_89&quot;],[&quot;aria-label&quot;,&quot;ui_753_90&quot;]]"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
 </div>
 
-<script id="android-i18n-catalog" type="application/json">{"pt-BR":{"strings":{"external_confirm_message":"Este link abrirá uma página externa. Deseja prosseguir?","external_confirm_cancel":"Cancelar","external_confirm_continue":"Prosseguir","help_index_button":"Índice","reference_ministry_link":"publicação oficial do Ministério da Saúde","app_name":"Hidratação com Plano C","ui_12_1":"Cálculo de Hidratação Plano C","ui_13_2":"Ferramenta de apoio para hidratação intravenosa no Plano C de desidratação grave por diarreia.","ui_628_3":"Hidratação Venosa com o Plano C na desidratação","ui_628_4":"Ferramenta de apoio ao manejo da desidratação grave, baseada nos protocolos brasileiros do Plano C.","ui_630_5":"Limpar dados","ui_631_6":"Sair","ui_633_7":"Confirme as informações antes de utilizar os resultados dos dados e resultados anteriores que foram recuperados.","ui_636_8":"Peso (kg)","ui_641_9":"Faixa etária para a fase de expansão","ui_643_10":"Selecione","ui_644_11":"Menor de 1 ano","ui_645_12":"1 ano ou mais","ui_650_13":"Perdas contínuas adicionais (mL/24h)","ui_651_14":"Ex.: 150","ui_653_15":"Somadas manualmente à reposição inicial de 50 mL/kg/dia.","ui_659_16":"Recém-nascido ou menor de 5 anos com cardiopatia grave","ui_660_17":"Os 10ml/kg devem ser repetidos após avaliação médica e até totalizar o recomendado da fase de expansão.","ui_663_18":"Diurese estabelecida","ui_664_19":"Se marcado, o cálculo adiciona KCl 10% à manutenção: 2 mL para cada 100 mL de solução de manutenção.","ui_668_20":"Calcular","ui_668_21":"Limpar","ui_668_22":"Voltar ao início","ui_668_23":"Voltar ao início","ui_674_24":"Fase de Expansão","ui_676_25":"Prescrição da fase de expansão","ui_677_26":"Copiar Prescrição","ui_677_27":"Voltar ao início","ui_677_28":"Voltar ao início","ui_682_29":"Manutenção em 24 horas","ui_686_31":"Prescrição da manutenção em 24 horas","ui_687_32":"Copiar Prescrição","ui_687_33":"Voltar ao início","ui_687_34":"Voltar ao início","ui_692_35":"Reposição inicial em 24 horas","ui_694_36":"Infundir juntamente com a manutenção após a fase de expansão e manter até cessar as perdas pelas fezes líquidas.","ui_696_37":"Prescrição da reposição inicial em 24 horas","ui_697_38":"Copiar Prescrição","ui_697_39":"Voltar ao início","ui_697_40":"Voltar ao início","ui_702_41":"Hidratação Diária Inicial sem o Volume de Expansão","ui_705_42":"Soma da Manutenção em 24 horas com a Reposição inicial em 24 horas, sem incluir o volume da fase de expansão.","ui_707_43":"Prescrição da hidratação diária inicial sem expansão","ui_708_44":"Copiar Prescrição","ui_708_45":"Voltar ao início","ui_708_46":"Voltar ao início","ui_715_47":"Leitura clínica do cálculo","ui_719_48":"Base do cálculo:","ui_719_49":"Plano C do Ministério da Saúde para manejo do paciente com diarreia (expansão, manutenção e reposição).","ui_720_50":"Ordem de infusão na desidratação grave por diarreia:","ui_722_51":"Primeiro: fase de expansão.","ui_722_52":"Administrar a 1ª fase e, após reavaliação, a 2ª fase, conforme os volumes e tempos calculados. No início cauteloso, reavaliar antes de repetir os volumes. Iniciar SRO assim que a criança puder beber, concomitantemente à via venosa.","ui_723_53":"Após a expansão: manutenção e reposição das perdas, se ainda houver indicação de hidratação venosa.","ui_723_54":"Usar as prescrições","ui_723_55":"Manutenção em 24 horas","ui_723_56":"e","ui_723_57":"Reposição inicial em 24 horas","ui_723_58":"no mesmo período de 24 horas, ajustadas à evolução clínica, ou utilizar o quadro","ui_723_59":"Hidratação diária inicial sem o volume de expansão","ui_723_60":"como alternativa. Esse quadro do aplicativo já soma manutenção e reposição, sem a expansão. Não somar esse quadro a nenhuma das duas prescrições separadas. As 24 horas referem-se ao período previsto de manutenção/reposição após a expansão, não a uma obrigação de completar todo o volume no primeiro dia de internação.","ui_724_61":"Reavaliar durante a infusão e a cada renovação da prescrição:","ui_725_62":"Se persistirem perdas e a indicação de hidratação venosa:","ui_725_63":"reavaliar a manutenção e ajustar a reposição às perdas atuais, sem repetir automaticamente o volume inicial.","ui_726_64":"Se as perdas tiverem cessado, mas ainda houver indicação de hidratação venosa:","ui_726_65":"usar somente a manutenção, ajustada à necessidade atual.","ui_727_66":"Se estiver reidratado e conseguir manter a hidratação com solução de sais de reidratação oral (SRO):","ui_727_67":"suspender a hidratação venosa.","ui_727_68":"A fase de expansão não é repetida automaticamente a cada novo dia; depende de nova indicação clínica.","ui_731_69":"Importante:","ui_731_70":"esta página é apoio de cálculo e não substitui reavaliação clínica, controle de diurese, eletrólitos, glicemia, balanço hídrico, nem adaptação para cenários especiais (sepse, choque de outra etiologia, hipernatremia, insuficiência renal, cetoacidose diabética, queimaduras, desnutrição grave etc.). Em pediatria hospitalar, o uso de KCl exige diurese estabelecida e monitorização laboratorial.","ui_738_71":"Referências","ui_739_72":"BRASIL. Ministério da Saúde.","ui_739_73":"Manejo do paciente com diarreia: avaliação do estado do paciente","ui_739_74":". Disponível em:","ui_739_75":". Acesso em: 13 dez. 2026.","ui_740_76":"WORLD HEALTH ORGANIZATION.","ui_740_77":"The treatment of diarrhoea: a manual for physicians and other senior health workers","ui_740_78":". 4. ed. Geneva: World Health Organization, 2005. Disponível em:","ui_740_79":". Acesso em: 16 dez. 2026.","ui_741_80":"HOLLIDAY, M. A.; SEGAR, W. E. The maintenance need for water in parenteral fluid therapy.","ui_741_81":"Pediatrics","ui_741_82":", v. 19, n. 5, p. 823-832, maio 1957. Disponível em:","ui_741_83":". Acesso em: 21 dez. 2026.","ui_744_84":"Aviso Legal e Isenção de Responsabilidade","ui_745_85":"Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","ui_750_86":"Política de Privacidade","ui_751_87":"Termos de Serviço","ui_753_88":"Desenvolvido por Adão L. L. Couto","ui_753_89":"Voltar ao início","ui_753_90":"Voltar ao início","error_weight":"Informe um peso válido em kg.","error_losses":"Informe perdas contínuas adicionais válidas.","alert_losses_max":"Perdas contínuas adicionais limitadas ao máximo de 2000 mL/24h.","error_age":"Selecione uma faixa etária válida.","cautious_start":"Início cauteloso","phase_one":"1ª fase","phase_two":"2ª fase","reassess_expansion":"Reavaliar e repetir 10 mL/kg conforme avaliação médica até totalizar o recomendado da fase de expansão.","prescription_expansion":"Fase de expansão","prescription_maintenance":"Manutenção em 24 horas","prescription_replacement":"Reposição inicial em 24 horas","prescription_daily":"Hidratação diária inicial sem o volume de expansão","age_under_one":"Menor de 1 ano","age_one_plus":"1 ano ou mais","answer_yes":"Sim","answer_no":"Não","copy_success":"✓ Copiado","copy_manual":"Selecione o texto e copie manualmente.","browser_exit":"O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.","expansion_solution":"S.F. 0,9% ou Ringer Lactato - %1$s mL","expansion_infusion":"Infundir em %1$s (%2$s mL/hora)","total_volume":"Volume Total = %1$s mL","total_time":"Tempo Total = %1$s","solution_sg":"S.G. 5% - %1$s mL","solution_sf":"S.F. 0,9% - %1$s mL","solution_kcl":"KCl 10% - %1$s mL","volume_day":"Volume em 24 h = %1$s mL","volume_stage":"Volume por etapa = %1$s mL","stages_count":"Etapas: %1$s","fluid_infusion":"Infundir a %1$s mL/hora de %2$s/%3$s horas","header_weight":"Peso: %1$s kg","header_age":"Faixa etária: %1$s","header_diuresis":"Diurese estabelecida: %1$s","msg_potassium":"<strong>Segurança do potássio:</strong> o KCl foi mantido em zero porque a diurese não foi confirmada. A adição de potássio depende de diurese estabelecida e monitorização laboratorial.","msg_special":"<strong>Início cauteloso:</strong> Os 10ml/kg devem ser repetidos após avaliação médica e até totalizar o recomendado da fase de expansão.","msg_pump":"<strong>Atenção:</strong> taxa calculada superior ao limite de bomba de infusão padrão. Necessário acesso calibroso e infusão em fluxo livre (gravidade) ou bolsa de pressão.","msg_age_weight":"<strong>Atenção:</strong> O peso inserido é atípico para um lactente menor de 1 ano. Confirme a faixa etária para garantir o tempo correto de expansão.","msg_large_weight":"<strong>Atenção:</strong> A fórmula estrita do Plano C (mL/kg) hiperestima volumes em adultos e adolescentes de grande porte. A expansão e reposição devem ser guiadas por metas clínicas (PA, diurese, lactato) e não por peso absoluto.","help_title":"Ajuda","help_heading_1":"Finalidade","help_body_1":"O PlanoC é uma ferramenta de apoio ao tratamento endovenoso da desidratação grave por diarreia, já diagnosticada clinicamente, em estabelecimento de saúde. A fase de expansão segue o esquema internacional do Plano C descrito pela Organização Mundial da Saúde (OMS) e adotado pelo Ministério da Saúde do Brasil. Para manutenção e reposição, o aplicativo utiliza o protocolo brasileiro (seção C.1). Os limites de entrada, a forma de contabilizar perdas adicionais e a organização das prescrições são adaptações operacionais próprias do aplicativo, não recomendações independentes da OMS ou do Ministério. O aplicativo não diagnostica desidratação nem prescreve automaticamente para outras causas.","help_heading_2":"Como utilizar","help_body_2":"Informe o peso em kg e selecione a faixa etária. Informe as perdas contínuas adicionais em mL/24 h, se houver. Marque a opção de início cauteloso quando pertinente e confirme a diurese estabelecida antes de incluir potássio. Confira todos os campos e toque em Calcular. Revise a prescrição e utilize Copiar Prescrição somente após conferência clínica. Os limites operacionais atuais do aplicativo são 1 a 100 kg e 0 a 2.000 mL/24 h de perdas adicionais; não são limites clínicos universais.","help_heading_3":"Expansão","help_body_3":"OMS (manual de 2005): expansão habitual de 100 mL/kg, dividida em 30 e 70 mL/kg, preferencialmente com Ringer lactato; SF 0,9% é alternativa quando o Ringer não está disponível. Os tempos são, respectivamente, 1 e 5 horas em menores de 1 ano e 30 minutos e 2 horas e 30 minutos a partir de 1 ano. Ministério da Saúde: adota o mesmo esquema de volumes e tempos, admite SF 0,9% ou Ringer lactato e prevê início com 10 mL/kg para recém-nascidos ou menores de 5 anos com cardiopatia grave. Aplicativo: na opção de início cauteloso, exibe somente o volume inicial de 10 mL/kg, usando o tempo da primeira etapa habitual da faixa etária para calcular a velocidade; esse tempo é uma escolha operacional do cálculo, não uma duração específica definida pelo protocolo brasileiro para o início cauteloso. A repetição da primeira etapa prevista pela OMS quando o pulso radial permanece muito fraco ou ausente e as infusões subsequentes após início cauteloso dependem de reavaliação clínica; não são calculadas automaticamente.","help_heading_4":"Manutenção e reposição","help_body_4":"Ministério da Saúde (seção C.1): a manutenção de 24 horas utiliza a regra de Holliday–Segar (100 mL/kg nos primeiros 10 kg, 50 mL/kg nos 10 kg seguintes e 20 mL/kg para o peso excedente a 20 kg), com teto brasileiro de 2.000 mL para a solução base. O protocolo nacional estabelece SG 5% e SF 0,9% na relação 4:1 para manutenção e 1:1 para reposição, iniciada com 50 mL/kg/dia e ajustada às perdas. Também especifica KCl 10% na manutenção, 2 mL por 100 mL de solução base. Essas composições não são o esquema de expansão da OMS. Aplicativo: soma as perdas adicionais informadas à estimativa inicial de reposição, como convenção de cálculo, e só inclui o potássio quando a opção de diurese estabelecida está marcada. Reavalie as perdas para evitar dupla contabilização; confirme função renal, eletrólitos e indicação antes de administrar potássio.","help_heading_5":"Interpretação dos resultados","help_body_5":"Na desidratação grave por diarreia, iniciar pela expansão, com reavaliação contínua. Oferecer SRO assim que a criança puder beber, inclusive durante a hidratação venosa. Após a expansão, se a via venosa ainda estiver indicada, o protocolo brasileiro prevê manutenção e reposição no mesmo período de 24 horas, ajustadas às perdas e à evolução clínica. A hidratação diária inicial sem expansão é uma apresentação combinada do aplicativo: já soma manutenção e reposição, não inclui o volume de expansão e substitui a apresentação separada; não somar esse quadro a nenhuma das duas prescrições separadas. O período de 24 horas refere-se a essa fase, não a uma obrigação de completar todo o volume no primeiro dia de internação. Reavalie continuamente a necessidade de líquidos, perdas e via de administração. Suspenda a hidratação venosa quando a criança conseguir manter-se hidratada com SRO. Não repita automaticamente a expansão ou a reposição inicial em dias subsequentes.","help_body_5_stages":"Adaptação operacional do aplicativo, não uma recomendação da OMS ou do Ministério da Saúde: nas prescrições de manutenção, reposição e hidratação diária inicial, os volumes de cada solução correspondem a uma etapa, não ao total de 24 horas. O volume diário é dividido em etapas iguais para limitar o volume final de cada etapa a 500 mL. O intervalo entre as etapas é 24 horas dividido pelo número de etapas; a velocidade corresponde ao volume final diário dividido por 24 horas. Confira os volumes e a velocidade antes de utilizar a prescrição.","help_heading_6":"Limitações","help_body_6":"A composição exibida é a do Plano C e não uma recomendação universal de manutenção pediátrica. Individualize o tratamento diante de alterações eletrolíticas, disfunção renal, cardiopatia, desnutrição grave, sepse ou outras situações especiais. Acompanhe diurese, glicemia, eletrólitos e balanço hídrico. A decisão clínica permanece com o profissional assistente. A diretriz de manutenção intravenosa da AAP publicada em 2018 recomenda soluções isotônicas na população abrangida (28 dias a 18 anos). Ela exclui, entre outros grupos, neonatos com menos de 28 dias ou em UTI neonatal, crianças com cardiopatia, disfunção renal ou diarreia aquosa volumosa. Essa referência não fundamenta a composição específica de manutenção e reposição do Plano C.","help_heading_7":"Referências","help_reference_1":"Ministério da Saúde do Brasil — Manejo do paciente com diarreia: avaliação do estado do paciente. Seções C.1 e C.2 (protocolo brasileiro de expansão, manutenção e reposição).","help_reference_2":"Holliday e Segar — The maintenance need for water in parenteral fluid therapy. Pediatrics, 1957;19:823–832 (artigo original da fórmula de manutenção; PMID 13431307).","help_reference_3":"AAP — Clinical Practice Guideline: Maintenance Intravenous Fluids in Children. Pediatrics, 2018;142:e20183083 (contexto de segurança da manutenção, não fonte da composição brasileira).","help_close":"Fechar","help_index":"Índice","help_back":"Voltar","alert_weight_adjusted":"Peso ajustado de %1$s kg para %2$s kg.","alert_losses_adjusted":"Perdas contínuas adicionais ajustadas de %1$s mL/24h para %2$s mL/24h.","error_recover_special":"Confirme a opção “Recém-nascido ou menor de 5 anos com cardiopatia grave”.","error_recover_diuresis":"Confirme a opção “Diurese estabelecida”.","help_reference_4":"Organização Mundial da Saúde — The treatment of diarrhoea: a manual for physicians and other senior health workers. 4ª revisão, 2005 (Plano C, seção 4.4.1; esquema internacional de reidratação).","ui_742_84":"AMERICAN ACADEMY OF PEDIATRICS.","ui_742_85":". 2018;142:e20183083. Disponível em:","ui_742_86":". Acesso em: 16 dez. 2026.","ui_742_87":"Clinical Practice Guideline: Maintenance Intravenous Fluids in Children","ui_742_88":"Pediatrics"},"plurals":{"hour_duration":{"one":"%1$s hora","other":"%1$s horas"}}}}</script>
-<script id="planoc-i18n-en" type="application/json">{"strings":{"external_confirm_message":"This link will open an external page. Do you want to continue?","external_confirm_cancel":"Cancel","external_confirm_continue":"Continue","help_index_button":"Index","reference_ministry_link":"official publication of the Brazilian Ministry of Health","app_name":"Hydration with Plan C","ui_12_1":"Plan C Hydration Calculator","ui_13_2":"Decision-support tool for intravenous rehydration under Plan C for severe dehydration due to diarrhea.","ui_628_3":"Intravenous Hydration with Plan C for Dehydration","ui_628_4":"Decision-support tool for the management of severe dehydration, based on Brazilian Plan C protocols.","ui_630_5":"Clear data","ui_631_6":"Exit","ui_633_7":"Confirm the information before using the results of the previously restored data and results.","ui_636_8":"Weight (kg)","ui_641_9":"Age group for the expansion phase","ui_643_10":"Select","ui_644_11":"Under 1 year","ui_645_12":"1 year or older","ui_650_13":"Additional ongoing losses (mL/24h)","ui_651_14":"E.g.: 150","ui_653_15":"Manually added to the initial replacement of 50 mL/kg/day.","ui_659_16":"Newborn or child under 5 years with severe heart disease","ui_660_17":"The 10 mL/kg doses should be repeated after medical assessment until the recommended expansion volume is reached.","ui_663_18":"Established urine output","ui_664_19":"If checked, the calculation adds 10% KCl to maintenance: 2 mL per 100 mL of maintenance solution.","ui_668_20":"Calculate","ui_668_21":"Clear","ui_668_22":"Back to top","ui_668_23":"Back to top","ui_674_24":"Expansion Phase","ui_676_25":"Expansion phase prescription","ui_677_26":"Copy Prescription","ui_677_27":"Back to top","ui_677_28":"Back to top","ui_682_29":"24-hour Maintenance","ui_686_31":"24-hour maintenance prescription","ui_687_32":"Copy Prescription","ui_687_33":"Back to top","ui_687_34":"Back to top","ui_692_35":"Initial 24-hour Replacement","ui_694_36":"Infuse together with maintenance after the expansion phase and continue until losses from watery stools cease.","ui_696_37":"Initial 24-hour replacement prescription","ui_697_38":"Copy Prescription","ui_697_39":"Back to top","ui_697_40":"Back to top","ui_702_41":"Initial Daily Hydration Excluding Expansion Volume","ui_705_42":"Sum of 24-hour maintenance and initial 24-hour replacement, excluding the expansion phase volume.","ui_707_43":"Initial daily hydration prescription excluding expansion","ui_708_44":"Copy Prescription","ui_708_45":"Back to top","ui_708_46":"Back to top","ui_715_47":"Clinical Interpretation of the Calculation","ui_719_48":"Calculation basis:","ui_719_49":"Brazilian Ministry of Health Plan C for the management of patients with diarrhea (expansion, maintenance and replacement).","ui_720_50":"Infusion sequence in severe dehydration due to diarrhea:","ui_722_51":"First: expansion phase.","ui_722_52":"Administer the first phase and, after reassessment, the second, according to the calculated volumes and times. With cautious initiation, reassess before repeating the volumes. Start ORS as soon as the child can drink, alongside IV fluids.","ui_723_53":"After expansion: maintenance and replacement of losses, if intravenous hydration is still indicated.","ui_723_54":"Use the prescriptions","ui_723_55":"24-hour Maintenance","ui_723_56":"and","ui_723_57":"Initial 24-hour Replacement","ui_723_58":"over the same 24-hour period, adjusted to the clinical course, or use the section","ui_723_59":"Initial Daily Hydration Excluding Expansion Volume","ui_723_60":"as an alternative. This app section combines maintenance and replacement, excluding expansion. Do not add this combined prescription to either separate prescription. The 24 hours refer to the planned maintenance/replacement period after expansion, not a requirement to complete the entire volume on the first day of hospitalization.","ui_724_61":"Reassess during infusion and whenever the prescription is renewed:","ui_725_62":"If losses and the indication for intravenous hydration persist:","ui_725_63":"reassess maintenance and adjust replacement to current losses, without automatically repeating the initial volume.","ui_726_64":"If losses have ceased but intravenous hydration is still indicated:","ui_726_65":"use maintenance alone, adjusted to current requirements.","ui_727_66":"If the patient is rehydrated and can maintain hydration with oral rehydration solution (ORS):","ui_727_67":"discontinue intravenous hydration.","ui_727_68":"The expansion phase is not automatically repeated each day; it requires a new clinical indication.","ui_731_69":"Important:","ui_731_70":"this page supports calculations and does not replace clinical reassessment, monitoring of urine output, electrolytes, blood glucose and fluid balance, or adaptation to special circumstances (sepsis, shock of another etiology, hypernatremia, renal failure, diabetic ketoacidosis, burns, severe malnutrition, etc.). In inpatient pediatrics, KCl use requires established urine output and laboratory monitoring.","ui_738_71":"References","ui_739_72":"BRAZIL. Ministry of Health.","ui_739_73":"Manejo do paciente com diarreia: avaliação do estado do paciente","ui_739_74":". Available at:","ui_739_75":". Accessed: Dec 13, 2026.","ui_740_76":"WORLD HEALTH ORGANIZATION.","ui_740_77":"The treatment of diarrhoea: a manual for physicians and other senior health workers","ui_740_78":". 4th ed. Geneva: World Health Organization, 2005. Available at:","ui_740_79":". Accessed: Dec 16, 2026.","ui_741_80":"HOLLIDAY, M. A.; SEGAR, W. E. The maintenance need for water in parenteral fluid therapy.","ui_741_81":"Pediatrics","ui_741_82":", vol. 19, no. 5, pp. 823-832, May 1957. Available at:","ui_741_83":". Accessed: Dec 21, 2026.","ui_744_84":"Legal Notice and Disclaimer","ui_745_85":"This software and all information contained in it are provided exclusively for educational and medical reference purposes. THIS SYSTEM DOES NOT REPLACE INDIVIDUAL CLINICAL JUDGMENT, MEDICAL HISTORY TAKING OR PHYSICAL EXAMINATION. The information presented here must not be used in isolation for the diagnosis, management or treatment of patients. Final responsibility for any clinical decision, prescription or intervention rests solely with the appropriately qualified treating healthcare professional. The developers do not guarantee the absolute accuracy of all data and disclaim liability for any direct or indirect, material or moral damages resulting from improper use, misinterpretation or exclusive reliance on the information in this system. Patients and laypersons using this software should always seek guidance from a qualified physician before making any decisions about their health.","ui_750_86":"Privacy Policy","ui_751_87":"Terms of Service","ui_753_88":"Developed by Adão L. L. Couto","ui_753_89":"Back to top","ui_753_90":"Back to top","error_weight":"Enter a valid weight in kg.","error_losses":"Enter valid additional ongoing losses.","alert_losses_max":"Additional ongoing losses limited to a maximum of 2000 mL/24h.","error_age":"Select a valid age group.","cautious_start":"Cautious initiation","phase_one":"Phase 1","phase_two":"Phase 2","reassess_expansion":"Reassess and repeat 10 mL/kg as medically indicated until the recommended expansion volume is reached.","prescription_expansion":"Expansion phase","prescription_maintenance":"24-hour maintenance","prescription_replacement":"Initial 24-hour replacement","prescription_daily":"Initial daily hydration excluding expansion volume","age_under_one":"Under 1 year","age_one_plus":"1 year or older","answer_yes":"Yes","answer_no":"No","copy_success":"✓ Copied","copy_manual":"Select the text and copy it manually.","browser_exit":"The browser does not allow this tab to be closed automatically. Close it using the browser controls.","expansion_solution":"0.9% normal saline or lactated Ringer's solution - %1$s mL","expansion_infusion":"Infuse over %1$s (%2$s mL/hour)","total_volume":"Total Volume = %1$s mL","total_time":"Total Time = %1$s","solution_sg":"5% dextrose - %1$s mL","solution_sf":"0.9% normal saline - %1$s mL","solution_kcl":"10% KCl - %1$s mL","volume_day":"Volume over 24 h = %1$s mL","volume_stage":"Volume per stage = %1$s mL","stages_count":"Stages: %1$s","fluid_infusion":"Infuse at %1$s mL/hour every %2$s h (interval: %3$s h)","header_weight":"Weight: %1$s kg","header_age":"Age group: %1$s","header_diuresis":"Established urine output: %1$s","msg_potassium":"<strong>Potassium safety:</strong> KCl was kept at zero because urine output was not confirmed. Potassium administration requires established urine output and laboratory monitoring.","msg_special":"<strong>Cautious initiation:</strong> The 10 mL/kg doses should be repeated after medical assessment until the recommended expansion volume is reached.","msg_pump":"<strong>Warning:</strong> The calculated rate exceeds the limit of a standard infusion pump. Large-bore access and free-flow infusion (gravity) or a pressure bag are required.","msg_age_weight":"<strong>Warning:</strong> The entered weight is atypical for an infant under 1 year. Confirm the age group to ensure the correct expansion time.","msg_large_weight":"<strong>Warning:</strong> The strict Plan C formula (mL/kg) overestimates volumes in adults and large adolescents. Expansion and replacement should be guided by clinical targets (blood pressure, urine output, lactate), not absolute weight.","help_title":"Help","help_heading_1":"Purpose","help_body_1":"PlanoC is a decision-support tool for intravenous treatment of clinically diagnosed severe dehydration due to diarrhea in a healthcare facility. Volume expansion follows the international Plan C regimen described by the World Health Organization (WHO) and adopted by the Brazilian Ministry of Health. For maintenance and replacement, the app uses the Brazilian protocol (section C.1). Input limits, the way additional losses are accounted for, and the organization of prescriptions are operational adaptations specific to this app, not independent recommendations from WHO or the Ministry. The app does not diagnose dehydration or automatically prescribe treatment for other causes.","help_heading_2":"How to use","help_body_2":"Enter the weight in kg and select the age group. Enter additional ongoing losses in mL/24 h, if any. Select the cautious start option when appropriate and confirm established urine output before including potassium. Check all fields and tap Calculate. Review the prescription and use Copy Prescription only after clinical verification. The current operating limits of the app are 1 to 100 kg and 0 to 2,000 mL/24 h of additional losses; these are not universal clinical limits.","help_heading_3":"Volume expansion","help_body_3":"WHO (2005 manual): standard volume expansion of 100 mL/kg, divided into 30 and 70 mL/kg, preferably with lactated Ringer’s solution; 0.9% normal saline is an alternative when Ringer’s solution is unavailable. The respective durations are 1 and 5 hours for children under 1 year, and 30 minutes and 2 hours 30 minutes from 1 year of age onward. Brazilian Ministry of Health: adopts the same volumes and durations, allows either 0.9% normal saline or lactated Ringer’s solution, and specifies an initial 10 mL/kg for newborns or children under 5 years with severe heart disease. App: with cautious start selected, only the initial 10 mL/kg is displayed; the usual first-stage duration for the age group is used to calculate the rate. This duration is an operational calculation choice, not a specific cautious-start duration defined by the Brazilian protocol. Repetition of the first stage as indicated by WHO when the radial pulse remains very weak or absent, and subsequent infusions after a cautious start, require clinical reassessment; they are not calculated automatically.","help_heading_4":"Maintenance and replacement","help_body_4":"Brazilian Ministry of Health (section C.1): 24-hour maintenance uses the Holliday–Segar rule (100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg and 20 mL/kg for weight above 20 kg), with a Brazilian maximum of 2,000 mL for the base solution. The national protocol specifies 5% dextrose and 0.9% normal saline in a 4:1 ratio for maintenance and a 1:1 ratio for replacement, initially 50 mL/kg/day and adjusted for losses. It also specifies 10% KCl for maintenance, 2 mL per 100 mL of base solution. These compositions are not the WHO expansion regimen. App: as a calculation convention, the entered additional losses are added to the initial replacement estimate; potassium is included only when established urine output is selected. Reassess losses to avoid double counting; confirm renal function, electrolytes and the indication before administering potassium.","help_heading_5":"Interpretation of results","help_body_5":"In severe dehydration due to diarrhea, start with expansion and continuously reassess. Offer ORS as soon as the child can drink, including during IV hydration. After expansion, if IV fluids are still indicated, the Brazilian protocol provides for maintenance and replacement over the same 24-hour period, adjusted to losses and the clinical course. Initial daily hydration excluding expansion is a combined presentation in the app: it already adds maintenance and replacement, excludes expansion volume, and replaces the separate presentation; do not add this combined prescription to either separate prescription. The 24-hour period refers to this phase, not a requirement to complete the entire volume on the first day of hospitalization. Continually reassess fluid needs, losses, and route of administration. Discontinue IV hydration when the child can maintain hydration with ORS. Do not automatically repeat expansion or initial replacement on subsequent days.","help_body_5_stages":"Operational adaptation of the app, not a recommendation from WHO or the Brazilian Ministry of Health: in maintenance, replacement and initial daily hydration prescriptions, the volumes of each solution are for one stage, not the entire 24-hour period. The daily volume is divided into equal stages to limit the final volume of each stage to 500 mL. The interval between stages is 24 hours divided by the number of stages; the rate is the final daily volume divided by 24 hours. Check volumes and rate before using the prescription.","help_heading_6":"Limitations","help_body_6":"The composition displayed is specific to Plan C and is not a universal recommendation for pediatric maintenance fluids. Individualize treatment in the presence of electrolyte abnormalities, renal dysfunction, heart disease, severe malnutrition, sepsis, or other special circumstances. Monitor urine output, blood glucose, electrolytes, and fluid balance. Clinical decisions remain the responsibility of the treating healthcare professional. The AAP intravenous maintenance fluid guideline published in 2018 recommends isotonic solutions in its target population (28 days to 18 years). It excludes, among other groups, neonates younger than 28 days or in a neonatal intensive care unit, and children with heart disease, renal dysfunction or voluminous watery diarrhea. This reference does not establish the specific Plan C maintenance and replacement composition.","help_heading_7":"References","help_reference_1":"Brazilian Ministry of Health — Manejo do paciente com diarreia: avaliação do estado do paciente (Management of patients with diarrhea: assessment of patient status). Sections C.1 and C.2 (Brazilian expansion, maintenance and replacement protocol).","help_reference_2":"Holliday and Segar — The maintenance need for water in parenteral fluid therapy. Pediatrics, 1957;19:823–832 (original maintenance formula study; PMID 13431307).","help_reference_3":"AAP — Clinical Practice Guideline: Maintenance Intravenous Fluids in Children. Pediatrics, 2018;142:e20183083 (maintenance safety context, not the source of the Brazilian composition).","help_close":"Close","help_index":"Index","help_back":"Back","alert_weight_adjusted":"Weight adjusted from %1$s kg to %2$s kg.","alert_losses_adjusted":"Additional ongoing losses adjusted from %1$s mL/24h to %2$s mL/24h.","error_recover_special":"Confirm the “Newborn or child under 5 years with severe heart disease” option.","error_recover_diuresis":"Confirm the “Established urine output” option.","help_reference_4":"World Health Organization — The treatment of diarrhoea: a manual for physicians and other senior health workers. 4th revision, 2005 (Plan C, section 4.4.1; international rehydration regimen).","ui_742_84":"AMERICAN ACADEMY OF PEDIATRICS.","ui_742_85":". 2018;142:e20183083. Available at:","ui_742_86":". Accessed: Dec 16, 2026.","ui_742_87":"Clinical Practice Guideline: Maintenance Intravenous Fluids in Children","ui_742_88":"Pediatrics"},"plurals":{"hour_duration":{"one":"%1$s hour","other":"%1$s hours"}}}</script>
+<script id="android-i18n-catalog" type="application/json">{"pt-BR":{"strings":{"external_confirm_message":"Este link abrirá uma página externa. Deseja prosseguir?","external_confirm_cancel":"Cancelar","external_confirm_continue":"Prosseguir","help_body_1_scope":"A expansão habitual segue o Plano C da Organização Mundial da Saúde (OMS). A manutenção e a reposição seguem a seção C.1 do protocolo brasileiro. O aplicativo não classifica a desidratação nem determina o tratamento de outras causas de choque.","help_body_2_use":"Registre as perdas adicionais em mL por 24 horas (0 a 2.000, em números inteiros). Use zero quando não houver volume extra. Confira as opções de início cauteloso e de diurese, inclusive ao recuperar dados. Os limites de entrada são operacionais.","help_body_2_navigation":"Toque em Calcular para ir aos resultados. Revise cada quadro antes de usar Copiar Prescrição. Os avisos levam ao tópico correspondente. Voltar retorna à origem e Índice mostra todos os tópicos. Ao iniciar outro atendimento, limpe os dados anteriores.","help_body_2_review":"Ao conferir os dados, verifique os seguintes itens.","help_body_3_time":"Antes de 1 ano, administre 30 mL/kg em 1 hora e 70 mL/kg em 5 horas. A partir de 1 ano, os mesmos volumes correspondem a 30 minutos e 2 horas e 30 minutos. Reavalie a perfusão. A OMS prevê repetir a primeira etapa uma vez se o pulso radial permanecer muito fraco ou ausente. O aplicativo não soma essa repetição.","help_body_3_caution":"Para recém-nascidos ou menores de 5 anos com cardiopatia grave, o Ministério orienta começar com 10 mL/kg. Nessa opção, o PlanoC calcula apenas o primeiro volume. Para estimar a velocidade, usa o tempo da primeira etapa habitual da idade. O Ministério não especifica esse tempo para o início cauteloso. Confirme a duração individualmente e reavalie antes de decidir os próximos volumes.","help_body_4_k":"Com diurese confirmada, o aplicativo acrescenta 2 mL de cloreto de potássio (KCl) a 10% por 100 mL de base. Assim, 2.000 mL de base mais 40 mL de KCl totalizam 2.040 mL. Sem confirmação, o cálculo usa zero de KCl. A diurese isolada não garante segurança. Verifique indicação, função renal, potássio sérico, diluição e velocidade de infusão.","help_body_4_losses":"Para reposição, o Ministério orienta iniciar com 50 mL/kg por dia e ajustar às perdas. Use partes iguais de SG a 5% e SF a 0,9%. O PlanoC soma à estimativa inicial apenas o volume informado como adicional. Por exemplo, para 10 kg e 100 mL extras, calcula 500 + 100 = 600 mL em 24 horas. Registrar como extra uma perda já contemplada duplica sua contagem.","help_body_5_split":"Os componentes de cada prescrição de 24 horas são volumes por etapa. Para limitar cada etapa a 500 mL e manter intervalos em horas inteiras, o aplicativo escolhe o menor número suficiente entre 1, 2, 3, 4, 6, 8, 12 e 24. Divide cada componente por esse número. O intervalo é 24 horas dividido pelo número de etapas. A velocidade é o volume final diário, incluindo o KCl quando indicado, dividido por 24 horas.","help_body_5_rate":"Por exemplo, 1.200 mL em 24 horas correspondem a três etapas de 400 mL, cada uma por 8 horas, a 50 mL/h. Confira a precisão do preparo e os arredondamentos. Acima de 999 mL/h, o aplicativo solicita atenção à velocidade. Confira os limites do equipamento e o acesso venoso. A capacidade varia conforme o modelo.","help_body_6_scope":"Acima de 40 kg, o aplicativo destaca o peso para revisão dos volumes calculados por kg. A decisão depende da perfusão, do balanço hídrico e das perdas observadas. O peso isolado não determina a necessidade real de líquidos.","help_reference_5":"OMS — Pocket Book of Hospital Care for Children, 2ª edição, 2013. Quadro 13. Etapas e reavaliação no Plano C.","help_reference_6":"Royal Children’s Hospital Melbourne — Hypokalaemia. Segurança e monitorização do potássio intravenoso.","help_reference_7":"Fresenius Kabi — Agilia Large Volume Pump. Exemplo de especificação técnica de vazão, sem indicação de uso clínico.","help_index_button":"Índice","reference_ministry_link":"publicação oficial do Ministério da Saúde","app_name":"Hidratação com Plano C","ui_12_1":"Cálculo de Hidratação Plano C","ui_13_2":"Ferramenta de apoio para hidratação intravenosa no Plano C de desidratação grave por diarreia.","ui_628_3":"Hidratação Venosa com o Plano C na desidratação","ui_628_4":"Ferramenta de apoio ao manejo da desidratação grave, baseada nos protocolos brasileiros do Plano C.","ui_630_5":"Limpar dados","ui_631_6":"Sair","ui_633_7":"Confirme as informações antes de utilizar os resultados dos dados e resultados anteriores que foram recuperados.","ui_636_8":"Peso (kg)","ui_641_9":"Faixa etária para a fase de expansão","ui_643_10":"Selecione","ui_644_11":"Menor de 1 ano","ui_645_12":"1 ano ou mais","ui_650_13":"Perdas contínuas adicionais (mL/24h)","ui_651_14":"Ex.: 150","ui_653_15":"Somadas manualmente à reposição inicial de 50 mL/kg/dia.","ui_659_16":"Recém-nascido ou menor de 5 anos com cardiopatia grave","ui_660_17":"Os 10ml/kg devem ser repetidos após avaliação médica e até totalizar o recomendado da fase de expansão.","ui_663_18":"Diurese estabelecida","ui_664_19":"Se marcado, o cálculo adiciona KCl 10% à manutenção: 2 mL para cada 100 mL de solução de manutenção.","ui_668_20":"Calcular","ui_668_21":"Limpar","ui_668_22":"Voltar ao início","ui_668_23":"Voltar ao início","ui_674_24":"Fase de Expansão","ui_676_25":"Prescrição da fase de expansão","ui_677_26":"Copiar Prescrição","ui_677_27":"Voltar ao início","ui_677_28":"Voltar ao início","ui_682_29":"Manutenção em 24 horas","ui_686_31":"Prescrição da manutenção em 24 horas","ui_687_32":"Copiar Prescrição","ui_687_33":"Voltar ao início","ui_687_34":"Voltar ao início","ui_692_35":"Reposição inicial em 24 horas","ui_694_36":"Infundir juntamente com a manutenção após a fase de expansão e manter até cessar as perdas pelas fezes líquidas.","ui_696_37":"Prescrição da reposição inicial em 24 horas","ui_697_38":"Copiar Prescrição","ui_697_39":"Voltar ao início","ui_697_40":"Voltar ao início","ui_702_41":"Hidratação Diária Inicial sem o Volume de Expansão","ui_705_42":"Soma da Manutenção em 24 horas com a Reposição inicial em 24 horas, sem incluir o volume da fase de expansão.","ui_707_43":"Prescrição da hidratação diária inicial sem expansão","ui_708_44":"Copiar Prescrição","ui_708_45":"Voltar ao início","ui_708_46":"Voltar ao início","ui_715_47":"Leitura clínica do cálculo","ui_719_48":"Base do cálculo:","ui_719_49":"Plano C do Ministério da Saúde para manejo do paciente com diarreia (expansão, manutenção e reposição).","ui_720_50":"Ordem de infusão na desidratação grave por diarreia:","ui_722_51":"Primeiro: fase de expansão.","ui_722_52":"Administrar a 1ª fase e, após reavaliação, a 2ª fase, conforme os volumes e tempos calculados. No início cauteloso, reavaliar antes de repetir os volumes. Iniciar SRO assim que a criança puder beber, concomitantemente à via venosa.","ui_723_53":"Após a expansão: manutenção e reposição das perdas, se ainda houver indicação de hidratação venosa.","ui_723_54":"Usar as prescrições","ui_723_55":"Manutenção em 24 horas","ui_723_56":"e","ui_723_57":"Reposição inicial em 24 horas","ui_723_58":"no mesmo período de 24 horas, ajustadas à evolução clínica, ou utilizar o quadro","ui_723_59":"Hidratação diária inicial sem o volume de expansão","ui_723_60":"como alternativa. Esse quadro do aplicativo já soma manutenção e reposição, sem a expansão. Não somar esse quadro a nenhuma das duas prescrições separadas. As 24 horas referem-se ao período previsto de manutenção/reposição após a expansão, não a uma obrigação de completar todo o volume no primeiro dia de internação.","ui_724_61":"Reavaliar durante a infusão e a cada renovação da prescrição:","ui_725_62":"Se persistirem perdas e a indicação de hidratação venosa:","ui_725_63":"reavaliar a manutenção e ajustar a reposição às perdas atuais, sem repetir automaticamente o volume inicial.","ui_726_64":"Se as perdas tiverem cessado, mas ainda houver indicação de hidratação venosa:","ui_726_65":"usar somente a manutenção, ajustada à necessidade atual.","ui_727_66":"Se estiver reidratado e conseguir manter a hidratação com solução de sais de reidratação oral (SRO):","ui_727_67":"suspender a hidratação venosa.","ui_727_68":"A fase de expansão não é repetida automaticamente a cada novo dia; depende de nova indicação clínica.","ui_731_69":"Importante:","ui_731_70":"esta página é apoio de cálculo e não substitui reavaliação clínica, controle de diurese, eletrólitos, glicemia, balanço hídrico, nem adaptação para cenários especiais (sepse, choque de outra etiologia, hipernatremia, insuficiência renal, cetoacidose diabética, queimaduras, desnutrição grave etc.). Em pediatria hospitalar, o uso de KCl exige diurese estabelecida e monitorização laboratorial.","ui_738_71":"Referências","ui_739_72":"BRASIL. Ministério da Saúde.","ui_739_73":"Manejo do paciente com diarreia: avaliação do estado do paciente","ui_739_74":". Disponível em:","ui_739_75":". Acesso em: 13 dez. 2026.","ui_740_76":"WORLD HEALTH ORGANIZATION.","ui_740_77":"The treatment of diarrhoea: a manual for physicians and other senior health workers","ui_740_78":". 4. ed. Geneva: World Health Organization, 2005. Disponível em:","ui_740_79":". Acesso em: 16 dez. 2026.","ui_741_80":"HOLLIDAY, M. A.; SEGAR, W. E. The maintenance need for water in parenteral fluid therapy.","ui_741_81":"Pediatrics","ui_741_82":", v. 19, n. 5, p. 823-832, maio 1957. Disponível em:","ui_741_83":". Acesso em: 21 dez. 2026.","ui_744_84":"Aviso Legal e Isenção de Responsabilidade","ui_745_85":"Este software e todas as informações nele contidas são fornecidos exclusivamente com propósitos educacionais e de auxílio à referência médica. ESTE SISTEMA NÃO SUBSTITUI O JULGAMENTO CLÍNICO INDIVIDUAL, A ANAMNESE E O EXAME FÍSICO. As informações aqui apresentadas não devem ser utilizadas isoladamente para o diagnóstico, conduta ou tratamento de pacientes. A responsabilidade final por qualquer decisão clínica, prescrição ou intervenção é exclusiva do profissional de saúde assistente, devidamente habilitado. Os desenvolvedores não garantem a precisão absoluta de todos os dados e isentam-se de responsabilidade por quaisquer danos diretos, indiretos, materiais ou morais que resultem do uso inadequado, interpretação equivocada ou confiança exclusiva nas informações deste sistema. Pacientes e indivíduos leigos que utilizarem este software devem sempre buscar a orientação de um médico qualificado antes de tomar qualquer decisão sobre sua saúde.","ui_750_86":"Política de Privacidade","ui_751_87":"Termos de Serviço","ui_753_88":"Desenvolvido por Adão L. L. Couto","ui_753_89":"Voltar ao início","ui_753_90":"Voltar ao início","error_weight":"Informe um peso válido em kg.","error_losses":"Informe perdas contínuas adicionais válidas.","alert_losses_max":"Perdas contínuas adicionais limitadas ao máximo de 2000 mL/24h.","error_age":"Selecione uma faixa etária válida.","cautious_start":"Início cauteloso","phase_one":"1ª fase","phase_two":"2ª fase","reassess_expansion":"Reavaliar e repetir 10 mL/kg conforme avaliação médica até totalizar o recomendado da fase de expansão.","prescription_expansion":"Fase de expansão","prescription_maintenance":"Manutenção em 24 horas","prescription_replacement":"Reposição inicial em 24 horas","prescription_daily":"Hidratação diária inicial sem o volume de expansão","age_under_one":"Menor de 1 ano","age_one_plus":"1 ano ou mais","answer_yes":"Sim","answer_no":"Não","copy_success":"✓ Copiado","copy_manual":"Selecione o texto e copie manualmente.","browser_exit":"O navegador não permite fechar esta aba automaticamente. Feche-a pelos controles do navegador.","expansion_solution":"S.F. 0,9% ou Ringer Lactato - %1$s mL","expansion_infusion":"Infundir em %1$s (%2$s mL/hora)","total_volume":"Volume Total = %1$s mL","total_time":"Tempo Total = %1$s","solution_sg":"S.G. 5% - %1$s mL","solution_sf":"S.F. 0,9% - %1$s mL","solution_kcl":"KCl 10% - %1$s mL","volume_day":"Volume em 24 h = %1$s mL","volume_stage":"Volume por etapa = %1$s mL","stages_count":"Etapas: %1$s","fluid_infusion":"Infundir a %1$s mL/hora de %2$s/%3$s horas","header_weight":"Peso: %1$s kg","header_age":"Faixa etária: %1$s","header_diuresis":"Diurese estabelecida: %1$s","msg_potassium":"<strong>Segurança do potássio:</strong> o KCl foi mantido em zero porque a diurese não foi confirmada. A adição de potássio depende de diurese estabelecida e monitorização laboratorial.","msg_special":"<strong>Início cauteloso:</strong> reavalie a perfusão e os sinais de sobrecarga após os 10 mL/kg iniciais. A equipe assistente deve definir o volume e a velocidade das etapas seguintes.","msg_pump":"<strong>Atenção:</strong> velocidade calculada acima de 999 mL/h. Confira a prescrição, o acesso venoso e os limites do equipamento disponível antes da infusão.","msg_age_weight":"<strong>Atenção:</strong> O peso inserido é atípico para um lactente menor de 1 ano. Confirme a faixa etária para garantir o tempo correto de expansão.","msg_large_weight":"<strong>Atenção:</strong> peso acima de 40 kg. Reavalie os volumes de expansão e reposição conforme o estado de hidratação, a perfusão, a diurese e as perdas em curso.","help_title":"Ajuda","help_heading_1":"Finalidade","help_body_1":"O PlanoC auxilia profissionais de saúde no tratamento intravenoso da desidratação grave por diarreia, após diagnóstico clínico em um serviço de saúde. A expansão busca restaurar a circulação. A manutenção cobre as necessidades habituais de água e a reposição compensa as perdas que continuam durante o tratamento.","help_heading_2":"Como utilizar","help_body_2":"Informe o peso em kg (1 a 100, até três casas decimais) e selecione a idade. A faixa etária determina o tempo de expansão. Em menores de 1 ano com mais de 12 kg, confira o peso e a faixa selecionada. Esse limite serve para conferência, sem definir o estado nutricional.","help_heading_3":"Expansão","help_body_3":"Na expansão habitual, a OMS orienta 100 mL/kg em duas etapas. Prefere Ringer lactato e admite soro fisiológico (SF) a 0,9% se o Ringer estiver indisponível. O Ministério da Saúde admite ambas as soluções. Multiplique o peso em kg pelo volume em mL/kg de cada etapa e divida o resultado pela duração em horas para obter a velocidade em mL/h.","help_heading_4":"Manutenção e reposição","help_body_4":"A manutenção de 24 horas segue a regra de Holliday–Segar. Some 100 mL/kg para os primeiros 10 kg, 50 mL/kg para os 10 kg seguintes e 20 mL/kg para o peso acima de 20 kg. O protocolo brasileiro limita a base a 2.000 mL, com quatro partes de soro glicosado (SG) a 5% para uma de SF a 0,9%.","help_heading_5":"Interpretação dos resultados","help_body_5":"Comece pela expansão e reavalie continuamente. Ofereça solução de reidratação oral (SRO) assim que a criança puder beber, mesmo durante a infusão. Suspenda a via intravenosa quando a criança conseguir manter a hidratação com SRO. O Ministério orienta observar o paciente por pelo menos 6 horas e reavaliar qual plano seguir.","help_body_5_stages":"Após a expansão, se a via intravenosa ainda for necessária, manutenção e reposição cobrem as mesmas 24 horas. O quadro de hidratação diária inicial já reúne ambas e exclui a expansão. Use o quadro combinado ou os dois separados. Somá-los duplicaria volumes. As 24 horas contam a partir dessa fase. Não repita automaticamente o esquema no dia seguinte.","help_heading_6":"Limitações","help_body_6":"A composição exibida é a do Plano C e não uma recomendação universal de manutenção pediátrica. Individualize o tratamento diante de alterações eletrolíticas, disfunção renal, cardiopatia, desnutrição grave, sepse ou outras situações especiais. Acompanhe diurese, glicemia, eletrólitos e balanço hídrico. A decisão clínica permanece com o profissional assistente. A diretriz de manutenção intravenosa da AAP publicada em 2018 recomenda soluções isotônicas na população abrangida (28 dias a 18 anos). Ela exclui, entre outros grupos, neonatos com menos de 28 dias ou em UTI neonatal, crianças com cardiopatia, disfunção renal ou diarreia aquosa volumosa. Essa referência não fundamenta a composição específica de manutenção e reposição do Plano C.","help_heading_7":"Referências","help_reference_1":"Ministério da Saúde do Brasil — Manejo do paciente com diarreia: avaliação do estado do paciente. Seções C.1 e C.2 (protocolo brasileiro de expansão, manutenção e reposição).","help_reference_2":"Holliday e Segar — The maintenance need for water in parenteral fluid therapy. Pediatrics, 1957;19:823–832 (artigo original da fórmula de manutenção; PMID 13431307).","help_reference_3":"AAP — Clinical Practice Guideline: Maintenance Intravenous Fluids in Children. Pediatrics, 2018;142:e20183083 (contexto de segurança da manutenção, não fonte da composição brasileira).","help_close":"Fechar","help_index":"Índice","help_back":"Voltar","alert_weight_adjusted":"Peso ajustado de %1$s kg para %2$s kg.","alert_losses_adjusted":"Perdas contínuas adicionais ajustadas de %1$s mL/24h para %2$s mL/24h.","error_recover_special":"Confirme a opção “Recém-nascido ou menor de 5 anos com cardiopatia grave”.","error_recover_diuresis":"Confirme a opção “Diurese estabelecida”.","help_reference_4":"Organização Mundial da Saúde — The treatment of diarrhoea: a manual for physicians and other senior health workers. 4ª revisão, 2005 (Plano C, seção 4.4.1; esquema internacional de reidratação).","ui_742_84":"AMERICAN ACADEMY OF PEDIATRICS.","ui_742_85":". 2018;142:e20183083. Disponível em:","ui_742_86":". Acesso em: 16 dez. 2026.","ui_742_87":"Clinical Practice Guideline: Maintenance Intravenous Fluids in Children","ui_742_88":"Pediatrics"},"plurals":{"hour_duration":{"one":"%1$s hora","other":"%1$s horas"}}}}</script>
+<script id="planoc-i18n-en" type="application/json">{"strings":{"external_confirm_message":"This link will open an external page. Do you want to continue?","external_confirm_cancel":"Cancel","external_confirm_continue":"Continue","help_body_1_scope":"Standard volume expansion follows World Health Organization (WHO) Plan C. Maintenance and replacement follow section C.1 of the Brazilian protocol. The app does not classify dehydration or determine treatment for other causes of shock.","help_body_2_use":"Enter additional losses in mL per 24 hours (whole numbers from 0 to 2,000). Enter zero if there is no extra volume. Check the cautious start and urine output settings, including when restoring data. The input limits are specific to the app.","help_body_2_navigation":"Tap Calculate to go to the results. Review each panel before using Copy Prescription. Warning links open the relevant topic. Back returns to the previous location and Index shows all topics. Clear previous data before starting a new case.","help_body_2_review":"When reviewing the entries, check the following items.","help_body_3_time":"Under 1 year of age, give 30 mL/kg over 1 hour and 70 mL/kg over 5 hours. From age 1 year, the same volumes are given over 30 minutes and 2 hours 30 minutes, respectively. Reassess perfusion. WHO advises repeating the first stage once if the radial pulse remains very weak or absent. The app does not add this repeat volume.","help_body_3_caution":"For newborns or children under 5 years with severe heart disease, the Brazilian Ministry advises starting with 10 mL/kg. This option calculates only the initial volume. To estimate the rate, PlanoC uses the usual first-stage duration for the age group. The Ministry does not specify this duration for a cautious start. Confirm the appropriate duration for the patient and reassess before deciding on further fluids.","help_body_4_k":"With urine output confirmed, the app adds 2 mL of 10% potassium chloride (KCl) per 100 mL of base fluid. Thus, 2,000 mL of base fluid plus 40 mL of KCl gives 2,040 mL. Without confirmation, the calculation uses zero KCl. Urine output alone does not establish safety. Check the indication, renal function, serum potassium, dilution and infusion rate.","help_body_4_losses":"For replacement, the Brazilian Ministry advises starting at 50 mL/kg per day and adjusting to losses. Use equal volumes of 5% dextrose and 0.9% saline. PlanoC adds the amount entered as extra to the initial estimate. For example, at 10 kg with 100 mL extra, the result is 500 + 100 = 600 mL over 24 hours. Entering losses already covered by the estimate counts them twice.","help_body_5_split":"Each component in a 24-hour prescription is shown per stage. To keep each stage at or below 500 mL with whole-hour intervals, the app selects the smallest suitable count from 1, 2, 3, 4, 6, 8, 12 and 24. Each component is divided by this count. The interval is 24 hours divided by the number of stages. The rate is the final daily volume, including KCl when indicated, divided by 24 hours.","help_body_5_rate":"For example, 1,200 mL over 24 hours gives three stages of 400 mL, each lasting 8 hours at 50 mL/h. Check preparation accuracy and rounding. Above 999 mL/h the app flags the rate for review. Check the device limits and venous access. Capacity varies by model.","help_body_6_scope":"Above 40 kg, the app flags the weight for review of weight-based volumes. Decisions depend on perfusion, fluid balance and observed losses. Weight alone does not determine actual fluid requirements.","help_reference_5":"WHO — Pocket Book of Hospital Care for Children, 2nd edition, 2013. Chart 13. Plan C stages and reassessment.","help_reference_6":"Royal Children’s Hospital Melbourne — Hypokalaemia. IV potassium safety and monitoring.","help_reference_7":"Fresenius Kabi — Agilia Large Volume Pump. Example of device flow specifications only, not a clinical recommendation.","help_index_button":"Index","reference_ministry_link":"official publication of the Brazilian Ministry of Health","app_name":"Hydration with Plan C","ui_12_1":"Plan C Hydration Calculator","ui_13_2":"Decision-support tool for intravenous rehydration under Plan C for severe dehydration due to diarrhea.","ui_628_3":"Intravenous Hydration with Plan C for Dehydration","ui_628_4":"Decision-support tool for the management of severe dehydration, based on Brazilian Plan C protocols.","ui_630_5":"Clear data","ui_631_6":"Exit","ui_633_7":"Confirm the information before using the results of the previously restored data and results.","ui_636_8":"Weight (kg)","ui_641_9":"Age group for the expansion phase","ui_643_10":"Select","ui_644_11":"Under 1 year","ui_645_12":"1 year or older","ui_650_13":"Additional ongoing losses (mL/24h)","ui_651_14":"E.g.: 150","ui_653_15":"Manually added to the initial replacement of 50 mL/kg/day.","ui_659_16":"Newborn or child under 5 years with severe heart disease","ui_660_17":"The 10 mL/kg doses should be repeated after medical assessment until the recommended expansion volume is reached.","ui_663_18":"Established urine output","ui_664_19":"If checked, the calculation adds 10% KCl to maintenance: 2 mL per 100 mL of maintenance solution.","ui_668_20":"Calculate","ui_668_21":"Clear","ui_668_22":"Back to top","ui_668_23":"Back to top","ui_674_24":"Expansion Phase","ui_676_25":"Expansion phase prescription","ui_677_26":"Copy Prescription","ui_677_27":"Back to top","ui_677_28":"Back to top","ui_682_29":"24-hour Maintenance","ui_686_31":"24-hour maintenance prescription","ui_687_32":"Copy Prescription","ui_687_33":"Back to top","ui_687_34":"Back to top","ui_692_35":"Initial 24-hour Replacement","ui_694_36":"Infuse together with maintenance after the expansion phase and continue until losses from watery stools cease.","ui_696_37":"Initial 24-hour replacement prescription","ui_697_38":"Copy Prescription","ui_697_39":"Back to top","ui_697_40":"Back to top","ui_702_41":"Initial Daily Hydration Excluding Expansion Volume","ui_705_42":"Sum of 24-hour maintenance and initial 24-hour replacement, excluding the expansion phase volume.","ui_707_43":"Initial daily hydration prescription excluding expansion","ui_708_44":"Copy Prescription","ui_708_45":"Back to top","ui_708_46":"Back to top","ui_715_47":"Clinical Interpretation of the Calculation","ui_719_48":"Calculation basis:","ui_719_49":"Brazilian Ministry of Health Plan C for the management of patients with diarrhea (expansion, maintenance and replacement).","ui_720_50":"Infusion sequence in severe dehydration due to diarrhea:","ui_722_51":"First: expansion phase.","ui_722_52":"Administer the first phase and, after reassessment, the second, according to the calculated volumes and times. With cautious initiation, reassess before repeating the volumes. Start ORS as soon as the child can drink, alongside IV fluids.","ui_723_53":"After expansion: maintenance and replacement of losses, if intravenous hydration is still indicated.","ui_723_54":"Use the prescriptions","ui_723_55":"24-hour Maintenance","ui_723_56":"and","ui_723_57":"Initial 24-hour Replacement","ui_723_58":"over the same 24-hour period, adjusted to the clinical course, or use the section","ui_723_59":"Initial Daily Hydration Excluding Expansion Volume","ui_723_60":"as an alternative. This app section combines maintenance and replacement, excluding expansion. Do not add this combined prescription to either separate prescription. The 24 hours refer to the planned maintenance/replacement period after expansion, not a requirement to complete the entire volume on the first day of hospitalization.","ui_724_61":"Reassess during infusion and whenever the prescription is renewed:","ui_725_62":"If losses and the indication for intravenous hydration persist:","ui_725_63":"reassess maintenance and adjust replacement to current losses, without automatically repeating the initial volume.","ui_726_64":"If losses have ceased but intravenous hydration is still indicated:","ui_726_65":"use maintenance alone, adjusted to current requirements.","ui_727_66":"If the patient is rehydrated and can maintain hydration with oral rehydration solution (ORS):","ui_727_67":"discontinue intravenous hydration.","ui_727_68":"The expansion phase is not automatically repeated each day; it requires a new clinical indication.","ui_731_69":"Important:","ui_731_70":"this page supports calculations and does not replace clinical reassessment, monitoring of urine output, electrolytes, blood glucose and fluid balance, or adaptation to special circumstances (sepsis, shock of another etiology, hypernatremia, renal failure, diabetic ketoacidosis, burns, severe malnutrition, etc.). In inpatient pediatrics, KCl use requires established urine output and laboratory monitoring.","ui_738_71":"References","ui_739_72":"BRAZIL. Ministry of Health.","ui_739_73":"Manejo do paciente com diarreia: avaliação do estado do paciente","ui_739_74":". Available at:","ui_739_75":". Accessed: Dec 13, 2026.","ui_740_76":"WORLD HEALTH ORGANIZATION.","ui_740_77":"The treatment of diarrhoea: a manual for physicians and other senior health workers","ui_740_78":". 4th ed. Geneva: World Health Organization, 2005. Available at:","ui_740_79":". Accessed: Dec 16, 2026.","ui_741_80":"HOLLIDAY, M. A.; SEGAR, W. E. The maintenance need for water in parenteral fluid therapy.","ui_741_81":"Pediatrics","ui_741_82":", vol. 19, no. 5, pp. 823-832, May 1957. Available at:","ui_741_83":". Accessed: Dec 21, 2026.","ui_744_84":"Legal Notice and Disclaimer","ui_745_85":"This software and all information contained in it are provided exclusively for educational and medical reference purposes. THIS SYSTEM DOES NOT REPLACE INDIVIDUAL CLINICAL JUDGMENT, MEDICAL HISTORY TAKING OR PHYSICAL EXAMINATION. The information presented here must not be used in isolation for the diagnosis, management or treatment of patients. Final responsibility for any clinical decision, prescription or intervention rests solely with the appropriately qualified treating healthcare professional. The developers do not guarantee the absolute accuracy of all data and disclaim liability for any direct or indirect, material or moral damages resulting from improper use, misinterpretation or exclusive reliance on the information in this system. Patients and laypersons using this software should always seek guidance from a qualified physician before making any decisions about their health.","ui_750_86":"Privacy Policy","ui_751_87":"Terms of Service","ui_753_88":"Developed by Adão L. L. Couto","ui_753_89":"Back to top","ui_753_90":"Back to top","error_weight":"Enter a valid weight in kg.","error_losses":"Enter valid additional ongoing losses.","alert_losses_max":"Additional ongoing losses limited to a maximum of 2000 mL/24h.","error_age":"Select a valid age group.","cautious_start":"Cautious initiation","phase_one":"Phase 1","phase_two":"Phase 2","reassess_expansion":"Reassess and repeat 10 mL/kg as medically indicated until the recommended expansion volume is reached.","prescription_expansion":"Expansion phase","prescription_maintenance":"24-hour maintenance","prescription_replacement":"Initial 24-hour replacement","prescription_daily":"Initial daily hydration excluding expansion volume","age_under_one":"Under 1 year","age_one_plus":"1 year or older","answer_yes":"Yes","answer_no":"No","copy_success":"✓ Copied","copy_manual":"Select the text and copy it manually.","browser_exit":"The browser does not allow this tab to be closed automatically. Close it using the browser controls.","expansion_solution":"0.9% normal saline or lactated Ringer's solution - %1$s mL","expansion_infusion":"Infuse over %1$s (%2$s mL/hour)","total_volume":"Total Volume = %1$s mL","total_time":"Total Time = %1$s","solution_sg":"5% dextrose - %1$s mL","solution_sf":"0.9% normal saline - %1$s mL","solution_kcl":"10% KCl - %1$s mL","volume_day":"Volume over 24 h = %1$s mL","volume_stage":"Volume per stage = %1$s mL","stages_count":"Stages: %1$s","fluid_infusion":"Infuse at %1$s mL/hour every %2$s h (interval: %3$s h)","header_weight":"Weight: %1$s kg","header_age":"Age group: %1$s","header_diuresis":"Established urine output: %1$s","msg_potassium":"<strong>Potassium safety:</strong> KCl was kept at zero because urine output was not confirmed. Potassium administration requires established urine output and laboratory monitoring.","msg_special":"<strong>Cautious start:</strong> reassess perfusion and signs of fluid overload after the initial 10 mL/kg. The treating team should determine the volume and rate of subsequent stages.","msg_pump":"<strong>Warning:</strong> calculated rate above 999 mL/h. Check the prescription, venous access and limits of the available equipment before infusion.","msg_age_weight":"<strong>Warning:</strong> The entered weight is atypical for an infant under 1 year. Confirm the age group to ensure the correct expansion time.","msg_large_weight":"<strong>Warning:</strong> weight above 40 kg. Reassess expansion and replacement volumes based on hydration status, perfusion, urine output and ongoing losses.","help_title":"Help","help_heading_1":"Purpose","help_body_1":"PlanoC helps healthcare professionals manage severe dehydration due to diarrhea with intravenous fluids after clinical diagnosis in a healthcare facility. Volume expansion aims to restore circulation. Maintenance covers normal water requirements, while replacement accounts for ongoing losses during treatment.","help_heading_2":"How to use","help_body_2":"Enter weight in kg (1 to 100, up to three decimal places) and select the age group. Age determines the duration of expansion. For infants under 1 year weighing more than 12 kg, verify both entries. This threshold prompts a check and does not define nutritional status.","help_heading_3":"Volume expansion","help_body_3":"For standard expansion, WHO recommends 100 mL/kg in two stages, preferably with lactated Ringer’s solution, or 0.9% saline if unavailable. The Brazilian Ministry of Health allows either fluid. Multiply weight in kg by each stage’s volume in mL/kg, then divide by its duration in hours to obtain the rate in mL/h.","help_heading_4":"Maintenance and replacement","help_body_4":"For 24-hour maintenance, apply the Holliday–Segar rule. Add 100 mL/kg for the first 10 kg, 50 mL/kg for the next 10 kg and 20 mL/kg for weight above 20 kg. The Brazilian protocol caps the base volume at 2,000 mL and uses four parts 5% dextrose to one part 0.9% saline.","help_heading_5":"Interpretation of results","help_body_5":"Start with expansion and reassess continuously. Offer oral rehydration solution (ORS) as soon as the child can drink, even during the infusion. Stop IV fluids when the child can maintain hydration with ORS. The Brazilian Ministry advises observing the patient for at least 6 hours and reassessing which plan to follow.","help_body_5_stages":"After expansion, if IV fluids are still needed, maintenance and replacement cover the same 24 hours. The initial daily hydration panel includes both and excludes expansion. Use either the combined panel or the two separate panels. Adding them together would double-count fluids. The 24 hours start with this phase. Do not automatically repeat the regimen the next day.","help_heading_6":"Limitations","help_body_6":"The composition displayed is specific to Plan C and is not a universal recommendation for pediatric maintenance fluids. Individualize treatment in the presence of electrolyte abnormalities, renal dysfunction, heart disease, severe malnutrition, sepsis, or other special circumstances. Monitor urine output, blood glucose, electrolytes, and fluid balance. Clinical decisions remain the responsibility of the treating healthcare professional. The AAP intravenous maintenance fluid guideline published in 2018 recommends isotonic solutions in its target population (28 days to 18 years). It excludes, among other groups, neonates younger than 28 days or in a neonatal intensive care unit, and children with heart disease, renal dysfunction or voluminous watery diarrhea. This reference does not establish the specific Plan C maintenance and replacement composition.","help_heading_7":"References","help_reference_1":"Brazilian Ministry of Health — Manejo do paciente com diarreia: avaliação do estado do paciente (Management of patients with diarrhea: assessment of patient status). Sections C.1 and C.2 (Brazilian expansion, maintenance and replacement protocol).","help_reference_2":"Holliday and Segar — The maintenance need for water in parenteral fluid therapy. Pediatrics, 1957;19:823–832 (original maintenance formula study; PMID 13431307).","help_reference_3":"AAP — Clinical Practice Guideline: Maintenance Intravenous Fluids in Children. Pediatrics, 2018;142:e20183083 (maintenance safety context, not the source of the Brazilian composition).","help_close":"Close","help_index":"Index","help_back":"Back","alert_weight_adjusted":"Weight adjusted from %1$s kg to %2$s kg.","alert_losses_adjusted":"Additional ongoing losses adjusted from %1$s mL/24h to %2$s mL/24h.","error_recover_special":"Confirm the “Newborn or child under 5 years with severe heart disease” option.","error_recover_diuresis":"Confirm the “Established urine output” option.","help_reference_4":"World Health Organization — The treatment of diarrhoea: a manual for physicians and other senior health workers. 4th revision, 2005 (Plan C, section 4.4.1; international rehydration regimen).","ui_742_84":"AMERICAN ACADEMY OF PEDIATRICS.","ui_742_85":". 2018;142:e20183083. Available at:","ui_742_86":". Accessed: Dec 16, 2026.","ui_742_87":"Clinical Practice Guideline: Maintenance Intravenous Fluids in Children","ui_742_88":"Pediatrics"},"plurals":{"hour_duration":{"one":"%1$s hour","other":"%1$s hours"}}}</script>
 <script>
 window.PlanoCAndroidText = (() => {
  const catalog = JSON.parse(document.getElementById('android-i18n-catalog').textContent);
@@ -1004,7 +1039,7 @@ window.PlanoCAndroidText = (() => {
 window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
 </script>
  <script>
-  // Uma decisão por evento, compartilhada pela prescrição, pelo gesto e pelo foco.
+  // Distingue as barras do navegador de mudanças relevantes para o foco.
   const planocIPhone=/iPhone|iPod/i.test(navigator.userAgent);
   const planocBrowserBar=(()=>{
    const ignored=new WeakSet();
@@ -1468,7 +1503,13 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
     if (highlight && changed) highlightElement(textarea);
    }
 
+   function showAgeLabel() {
+    const label=DOM.faixa.selectedOptions[0]?.textContent||'';
+    if(DOM.faixa.nextElementSibling.textContent!==label)DOM.faixa.nextElementSibling.textContent=label;
+   }
+   DOM.faixa.addEventListener('input',showAgeLabel);
    function syncRequiredEmpty() {
+    showAgeLabel();
     DOM.peso.classList.toggle('required-empty', DOM.peso.value.trim() === '');
     DOM.faixa.classList.toggle('required-empty', DOM.faixa.value === '');
    }
@@ -1660,6 +1701,8 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
     document.getElementById('cardLeituraClinica').style.display=groups.every(([key])=>result[key])?'':'none';
     const messages = buildMessages(result, inputs);
     DOM.mensagens.innerHTML = messages;
+    const warningLink=DOM.clinicalWarnings.contains(document.activeElement)?document.activeElement:null;
+    const warningOrigin=warningLink?{href:warningLink.getAttribute('href'),ordinal:Array.from(DOM.clinicalWarnings.querySelectorAll('a')).filter(a=>a.href===warningLink.href).indexOf(warningLink)}:null;
     DOM.clinicalWarnings.textContent=''; DOM.clinicalWarnings.append(...DOM.mensagens.querySelectorAll('.warning'));
     DOM.clinicalWarnings.querySelectorAll('.warning').forEach(w=>{
      const title=w.querySelector('strong');if(!title)return;
@@ -1667,6 +1710,7 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
      const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');icon.innerHTML='<path d="M12 3 2 21h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v5m0 3v1" stroke="currentColor" stroke-width="2"/>';
      header.append(icon,title);const link=document.createElement('a');link.href='#planocHelpTopic'+w.dataset.topic;link.textContent=PlanoCAndroidText.t('help_title');header.append(link);w.prepend(header);
     });
+    if(warningOrigin)document.dispatchEvent(new CustomEvent('planoc:warning-rendered',{detail:warningOrigin}));
     UI_STATE.lastResult = result;
     refreshCopyButtons();
    }
@@ -1701,8 +1745,9 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
    }
 
    function numericValidity(element) {
-    const raw=element.value;
     const weight=element===DOM.peso;
+    // Só a validação completa o zero. O rascunho mantém a posição do cursor.
+    const raw=weight ? element.value.replace(/^(?=[.,]\d)/,'0') : element.value;
     const value=weight ? (/^\d+(?:[.,]\d{0,3})?$/.test(raw)?HydrationPlanCCore.parseLocaleNumber(raw):NaN) : (UI_STATE.lossesFractionPending?NaN:parseExtraLossesInput(raw));
     return Number.isFinite(value) && value >= (weight?1:0) && value <= (weight?100:HydrationPlanCCore.MAX_EXTRA_LOSSES_24H) ? value : NaN;
    }
@@ -1960,7 +2005,7 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
       document.dispatchEvent(new CustomEvent('planoc:result-navigation',{detail:{origin,target}}));
      }
      button.focus({ preventScroll: true });
-     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+     target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth', block: 'start' });
     }, 0);
    }
 
@@ -2032,7 +2077,7 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
    function focusSequentialField(element,selectContent=false) {
     element.focus({preventScroll:true});
     if(selectContent&&(element===DOM.peso||element===DOM.perdasExtras))element.select();
-    if(!window.PlanocFocusViewport?.enframe(element))element.scrollIntoView({behavior:'smooth',block:'nearest'});
+    if(!window.PlanocFocusViewport?.enframe(element))element.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'nearest'});
    }
 
    function bindAutoRecalculation() {
@@ -2130,6 +2175,8 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
       // Native deletion remains native, including selection and platform shortcuts.
       if(/^delete/.test(event.inputType||'')){
        if(element===DOM.perdasExtras)UI_STATE.lossesFractionPending=false;
+       // A edição nativa já removeu a seleção ou o dígito, inclusive em input não cancelável.
+       if(element===DOM.peso&&/^[.,]$/.test(element.value))element.value='';
        if(element===DOM.peso&&UI_STATE.weightImplicitComma&&/[.,]$/.test(element.value)){
         const a=element.selectionStart,b=element.selectionEnd,d=element.selectionDirection;
         element.value=element.value.slice(0,-1);element.setSelectionRange(Math.min(a,element.value.length),Math.min(b,element.value.length),d);
@@ -2314,7 +2361,12 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
     bindPrescriptionCopy('replacementCopyPrescription', 'replacementPrescriptionText', 'replacementCopyStatus');
     bindPrescriptionCopy('dailyInitialCopyPrescription', 'dailyInitialPrescriptionText', 'dailyInitialCopyStatus');
     DOM.faixa.tabIndex = 0;
-    window.addEventListener('resize', e=>{if(!planocBrowserBar(e))resizePrescriptionTextareas();});
+    let prescriptionWidth=document.documentElement.clientWidth;
+    document.addEventListener('planoc:geometry',()=>{
+     const width=document.documentElement.clientWidth;
+     if(width===prescriptionWidth)return;
+     prescriptionWidth=width;resizePrescriptionTextareas();
+    });
     bindPrescriptionFontResize();
     handleCalculate({ initial: true });
     document.querySelectorAll('.language-flags button').forEach(b=>{
@@ -2330,6 +2382,7 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
    }
 
    PlanoCAndroidText.onRefresh(function () {
+    showAgeLabel();
     const weight=DOM.peso.value;
     if(/^\d+(?:[.,]\d*)?$/.test(weight)){
      normalizeFieldDisplay(DOM.peso,weight.replace(/[.,]/,PlanoCAndroidText.locale()==='en-US'?'.':','));
@@ -2488,7 +2541,7 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
   })();
  </script>
 
-<script>document.querySelectorAll('.planoc-top-arrow').forEach(function(button){button.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});});</script>
+<script>document.querySelectorAll('.planoc-top-arrow').forEach(function(button){button.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});});</script>
 <script>
 /* Comandos superiores de navegação. Não altera resultados nem apaga dados. */
 (function () {
@@ -2521,8 +2574,8 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
 'use strict';
 const help=document.getElementById('planocHelp'),summary=document.getElementById('planocHelpSummary'),index=document.getElementById('planocHelpIndex'),article=document.getElementById('planocHelpArticle'),back=document.getElementById('planocHelpBack');
 const topics=Array.from(article.querySelectorAll('section')),body=help.querySelector('.cdab-help-body'),indexButton=document.getElementById('planocHelpIndexButton');
-const EPS=2,gestureSpeed=840,gestureReducedSpeed=420,gestureThreshold=4,gestureReverse=12,gestureHoldMs=35,gestureHoldCapMs=60,gestureReleaseMs=320,gestureReleaseGain=3.5,gestureReleaseMax=2800;
-let gesture=null,gestureFrame=null,suppress=false,keyboardObservation=null;
+const EPS=2;
+let keyboardObservation=null;
 const visible=el=>!!el?.isConnected&&!!el.getClientRects().length&&el.getBoundingClientRect().height>0;
 const editor=el=>!!(el?.isContentEditable||el?.matches('textarea:not([readonly]):not([disabled]),input:not([readonly]):not([disabled]):not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]):not([type=hidden]):not([type=image])'));
 const view=()=>({height:visualViewport?.height||innerHeight,width:visualViewport?.width||innerWidth,scale:visualViewport?.scale||1,offset:visualViewport?.offsetTop||0});
@@ -2530,35 +2583,124 @@ const same=(a,b)=>!!a&&Math.abs(a.width-b.width)<=EPS&&a.scale===b.scale;
 function observeKeyboard(field,related){if(!editor(field)){keyboardObservation=null;return;}const v=view(),o=keyboardObservation;const carry=same(o,v)&&(o.field===field||editor(related)||o.height-v.height>=100);keyboardObservation={...v,field,height:carry?Math.max(o.height,v.height):v.height};}
 function keyboardOpen(){if(!editor(document.activeElement))return false;if(navigator.virtualKeyboard?.boundingRect?.height>0)return true;const v=view();return same(keyboardObservation,v)&&keyboardObservation.height-v.height>=100;}
 document.addEventListener('focus',e=>{if(editor(e.target))observeKeyboard(e.target,e.relatedTarget);},true);
-function stop(){if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;gesture?.owner?.classList.remove('planoc-gesture-active');gesture=null;}
-function onResize(e){if(planocBrowserBar(e))return;observeKeyboard(document.activeElement);if(gesture&&(keyboardOpen()||!ownerStillValid(gesture)))stop();}
-visualViewport?.addEventListener('resize',onResize,{passive:true});window.addEventListener('resize',onResize,{passive:true});
-function cancelNavigation(){document.dispatchEvent(new Event('planoc:help-navigation'));if(!planocIPhone)window.scrollTo({top:window.scrollY,left:window.scrollX,behavior:'instant'});}
+const metrics=()=>({...view(),w:innerWidth,h:innerHeight,angle:screen.orientation?.angle??window.orientation});
+const compatible=(a,b)=>a.width===b.width&&a.w===b.w&&a.scale===b.scale&&a.angle===b.angle;
+const modalSelector='dialog[open],[aria-modal="true"]';
+const topModal=()=>[...document.querySelectorAll(modalSelector)].filter(el=>visible(el)&&!el.closest('[hidden],[inert]')&&getComputedStyle(el).visibility!=='hidden').pop()||null;
+const root=()=>document.scrollingElement;
+const scrollLimit=el=>Math.max(0,el.scrollHeight-el.clientHeight);
+let generation=0,reference=null;
+function cancelNavigation(){
+ ++generation;reference=null;
+ document.dispatchEvent(new Event('planoc:help-navigation'));
+}
+// Adaptadores internos. O chamador fornece o dono e a identidade lógica do destino.
+function present(render,resolve,owner=root(),previousTop=null){
+ cancelNavigation();render();
+ const el=resolve();if(!visible(el)||el.closest('[inert]')||!owner.contains(el))return false;
+ focusHelpTarget(el);
+ const top=previousTop??(owner===root()?view().offset:owner.getBoundingClientRect().top+owner.clientTop);
+ const y=Math.min(scrollLimit(owner),Math.max(0,owner.scrollTop+el.getBoundingClientRect().top-top));
+ if(y!==owner.scrollTop)owner.scrollTo({top:y,behavior:'instant'});
+ return true;
+}
+function restoreLost(resolve){
+ const el=resolve();
+ if(document.activeElement===document.body&&visible(el)&&!el.closest('[inert]')&&(!topModal()||topModal().contains(el)))focusHelpTarget(el);
+}
+function watchReference(el,owner=root()){reference={el,owner};++generation;}
+function reframe(){
+ if(!reference)return;
+ const id=++generation,{el,owner}=reference;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(id!==generation||topModal()||document.activeElement!==el||!visible(el)||!owner.contains(el))return;
+  const v=view(),r=el.getBoundingClientRect(),b=owner.getBoundingClientRect();
+  const top=owner===root()?v.offset:Math.max(v.offset,b.top+owner.clientTop);
+  const bottom=owner===root()?v.offset+v.height:Math.min(v.offset+v.height,b.top+owner.clientTop+owner.clientHeight);
+  if(bottom>top&&(r.top>=bottom||r.top+Math.min(32,r.height)<=top)){
+   const y=Math.min(scrollLimit(owner),Math.max(0,owner.scrollTop+r.top-top));
+   if(y!==owner.scrollTop)owner.scrollTo({top:y,behavior:'instant'});
+  }
+ }));
+}
+let last=metrics(),wasOpen=false,signature='';
+function onResize(e){
+ const v=metrics(),turn=e.type==='orientationchange'||!compatible(last,v);
+ observeKeyboard(document.activeElement);
+ const open=keyboardOpen(),key=[v.w,v.h,v.width,v.height,v.scale,v.angle,open,navigator.virtualKeyboard?.boundingRect?.height].join('/');
+ if(!turn&&key===signature)return;
+ const wasKeyboard=wasOpen,bars=planocIPhone&&!turn&&!open&&!wasKeyboard;
+ signature=key;last=v;wasOpen=open;
+ if(bars)return;
+ document.dispatchEvent(new Event('planoc:geometry'));
+ reframe();
+}
+for(const s of [window,window.visualViewport,navigator.virtualKeyboard])s?.addEventListener(s===navigator.virtualKeyboard?'geometrychange':'resize',onResize);
+window.addEventListener('orientationchange',onResize);
+// Uma intervenção manual dispensa o reenquadramento posterior da referência.
+function clearReference(){reference=null;++generation;}
+document.addEventListener('pointerdown',clearReference,{capture:true,passive:true});
+window.addEventListener('wheel',cancelNavigation,{capture:true,passive:true});
+window.addEventListener('keydown',e=>{
+ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End','Enter',' ','Escape','Tab'].includes(e.key))cancelNavigation();
+ else {clearReference();}
+},true);
+document.addEventListener('focusin',()=>{clearReference();},true);
+window.addEventListener('blur',cancelNavigation);
+window.addEventListener('pagehide',cancelNavigation);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelNavigation();});
+new MutationObserver(()=>{
+ if(reference&&(topModal()||!reference.el.isConnected)){reference=null;++generation;}
+}).observe(document.body,{attributes:true,childList:true,subtree:true,attributeFilter:['open','hidden','style','class','inert','aria-modal']});
+
 let currentTopic=null,helpTrail=[];
 function focusHelpTarget(el){if(!el)return;const focus=()=>el.focus({preventScroll:true});if(window.PlanocFieldNavigation?.withoutConfirmation)window.PlanocFieldNavigation.withoutConfirmation(focus);else focus();}
-function showIndex(move){stop();currentTopic=null;topics.forEach(t=>t.hidden=true);article.hidden=true;index.hidden=false;if(move){cancelNavigation();focusHelpTarget(summary);help.scrollIntoView({block:'start',behavior:'instant'});}}
-function renderTopic(i,move=true){
- if(!Number.isInteger(i)||!topics[i])return false;
- stop();cancelNavigation();help.open=true;currentTopic=i;index.hidden=true;article.hidden=false;topics.forEach((t,n)=>t.hidden=n!==i);
- if(move){const h=topics[i].querySelector('h2');focusHelpTarget(h);h?.scrollIntoView({block:'start',behavior:'instant'});}return true;
+function displayHelp(topic){
+ currentTopic=topic;index.hidden=topic!==null;article.hidden=topic===null;
+ topics.forEach((t,n)=>t.hidden=n!==topic);
 }
+function showIndex(move){
+ if(move)present(()=>displayHelp(null),()=>summary);
+ else displayHelp(null);
+}
+function renderTopic(i){
+ if(!Number.isInteger(i)||!topics[i])return false;
+ const title=()=>topics[i].querySelector('h2');
+ const ok=present(()=>{help.open=true;displayHelp(i);},title);
+ if(ok&&i===topics.length-1)watchReference(title());
+ return ok;
+}
+function originKey(el){
+ const scope=el?.closest('#clinicalWarnings,#planocHelpIndex,#planocHelpArticle,#planocReferencias');
+ const href=el?.getAttribute('href');
+ if(!scope||!href)return ()=>el;
+ const matches=()=>Array.from(scope.querySelectorAll('a[href]')).filter(a=>a.getAttribute('href')===href);
+ const ordinal=matches().indexOf(el);
+ return ()=>matches()[ordinal];
+}
+document.addEventListener('planoc:warning-rendered',e=>{
+ const {href,ordinal}=e.detail;
+ restoreLost(()=>Array.from(document.querySelectorAll('#clinicalWarnings a[href]')).filter(a=>a.getAttribute('href')===href)[ordinal]);
+});
 function locationSnapshot(origin){
  const el=origin instanceof HTMLElement?origin:document.activeElement;
- return {topic:currentTopic,open:help.open,el,scroll:window.scrollY,start:el?.selectionStart,end:el?.selectionEnd,direction:el?.selectionDirection};
+ return {topic:currentTopic,open:help.open,resolve:originKey(el),top:el?.getBoundingClientRect().top,start:el?.selectionStart,end:el?.selectionEnd,direction:el?.selectionDirection};
 }
 function openTopic(i,origin){
  if(!topics[i]||(help.open&&currentTopic===i))return false;
  helpTrail.push(locationSnapshot(origin));return renderTopic(i);
 }
-function closeHelp(){if(!help.open)return false;stop();cancelNavigation();helpTrail=[];showIndex(false);help.open=false;focusHelpTarget(summary);return true;}
+function closeHelp(){if(!help.open)return false;cancelNavigation();helpTrail=[];showIndex(false);help.open=false;focusHelpTarget(summary);return true;}
 function helpBack(){
  if(!help.open)return false;
  const prev=helpTrail.pop();if(!prev)return closeHelp();
- stop();cancelNavigation();
- if(!prev.open){help.open=false;showIndex(false);}else if(prev.topic===null){showIndex(false);}else renderTopic(prev.topic,false);
- if(prev.el?.isConnected&&visible(prev.el)){focusHelpTarget(prev.el);if(Number.isInteger(prev.start)&&typeof prev.el.setSelectionRange==='function')prev.el.setSelectionRange(prev.start,prev.end,prev.direction||'none');}
- else if(help.open)focusHelpTarget(summary);
- window.scrollTo({top:prev.scroll,behavior:'instant'});return true;
+ let el;
+ const ok=present(()=>{help.open=prev.open;displayHelp(prev.open?prev.topic:null);},()=>{
+  el=prev.resolve();return visible(el)?el:summary;
+ },root(),prev.top);
+ if(ok&&visible(el)&&Number.isInteger(prev.start)&&typeof el.setSelectionRange==='function')el.setSelectionRange(prev.start,prev.end,prev.direction||'none');
+ if(ok&&prev.open&&prev.topic===topics.length-1&&visible(el))watchReference(el);
+ return true;
 }
 document.addEventListener('click',e=>{
  const trigger=e.target.closest?.('[data-help-topic],a[href^="#planocHelpTopic"]');if(!trigger)return;
@@ -2569,138 +2711,6 @@ back.addEventListener('click',helpBack);
 indexButton.addEventListener('click',()=>{helpTrail=[];showIndex(true);});
 help.addEventListener('toggle',()=>{if(!help.open){helpTrail=[];showIndex(false);}});
 help.addEventListener('keydown',e=>{if(e.key==='Escape'&&help.open){e.preventDefault();if(!e.repeat)helpBack();}});
-// E13 — um proprietário, deslocamento temporal contínuo, sem âncoras por linha.
-const protectedSurface='input,textarea,select,[contenteditable]:not([contenteditable="false"]),.table-wrap,[data-independent-horizontal-scroll]';
-function scrollOwner(target){
- const root=document.scrollingElement,modal=target.closest('dialog[open],[aria-modal="true"]');
- for(let el=target;el&&el!==root;el=el.parentElement){
-  const css=getComputedStyle(el);
-  if(/^(auto|scroll|overlay)$/.test(css.overflowX)&&el.scrollWidth>el.clientWidth+EPS)return null;
-  if(/^(auto|scroll|overlay)$/.test(css.overflowY)&&el.scrollHeight>el.clientHeight)return el;
-  if(el===modal)return null;
- }
- return modal?null:root;
-}
-const scrollLimit=el=>Math.max(0,el.scrollHeight-el.clientHeight);
-function ownerStillValid(g){return visible(g.origin)&&g.owner.isConnected&&!g.origin.closest('[hidden],[inert],details:not([open]) > :not(summary)')&&(g.owner===document.scrollingElement||visible(g.owner));}
-function applyPosition(g){
- if(!planocIPhone||g.owner.scrollTop!==g.position)g.owner.scrollTo({top:g.position,behavior:'instant'});
-}
-function gestureStep(g,elapsed){
- if(gesture!==g||g.released||!ownerStillValid(g)||keyboardOpen()){stop();return false;}
- if(elapsed>0)g.didHold=true;
- const actual=g.owner.scrollTop;
- if(Math.abs(actual-g.position)>EPS)g.position=actual;
- const limit=scrollLimit(g.owner),speed=matchMedia('(prefers-reduced-motion: reduce)').matches?gestureReducedSpeed:gestureSpeed;
- g.position=Math.max(0,Math.min(limit,g.position+g.direction*speed*elapsed/1000));
- applyPosition(g);
- return g.direction>0?g.position<limit:g.position>0;
-}
-function scheduleGesture(g){
- if(gesture!==g||g.released||gestureFrame!==null||(g.direction>0?g.position>=scrollLimit(g.owner):g.position<=0))return;
- gestureFrame=requestAnimationFrame(now=>{gestureFrame=null;if(gesture!==g)return;const holdUntil=g.lastMoveTime+g.holdDelay,elapsed=Math.min(32,Math.max(0,now-Math.max(g.lastTime,holdUntil)));g.lastTime=now;if(now<holdUntil){scheduleGesture(g);return;}if(gestureStep(g,elapsed))scheduleGesture(g);});
-}
-// Soltura sem repouso: usa a velocidade do arrasto real, com desaceleração
-// limitada. Se a continuidade em contato já começou, soltar apenas encerra.
-function finishContact(g){
- if(!g||gesture!==g||g.released)return;
- const now=performance.now();
- if(!g.recognized||g.didHold||now-g.lastMoveTime>=g.holdDelay||!g.velocity||!ownerStillValid(g)||keyboardOpen()){stop();return;}
- if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;
- g.released=true;g.position=g.owner.scrollTop;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const duration=reduced?gestureReleaseMs*0.65:gestureReleaseMs;
- const speed=Math.min(gestureReleaseMax,g.velocity*gestureReleaseGain)*(reduced?0.5:1);
- let elapsed=0,previous=now;
- function frame(t){
-  gestureFrame=null;
-  if(gesture!==g||!ownerStillValid(g)||keyboardOpen()){stop();return;}
-  const dt=Math.min(32,Math.max(0,t-previous),duration-elapsed),limit=scrollLimit(g.owner);
-  previous=t;
-  if(Math.abs(g.owner.scrollTop-g.position)>EPS)g.position=g.owner.scrollTop;
-  const distance=speed*dt/1000*Math.max(0,1-(elapsed+dt/2)/duration);
-  elapsed+=dt;
-  g.position=Math.max(0,Math.min(limit,g.position+g.direction*distance));
-  applyPosition(g);
-  if(elapsed>=duration||(g.direction>0?g.position>=limit:g.position<=0)){stop();return;}
-  gestureFrame=requestAnimationFrame(frame);
- }
- gestureFrame=requestAnimationFrame(frame);
-}
-window.addEventListener('touchstart',e=>{
- stop();suppress=false;
- if(e.touches.length!==1||!(e.target instanceof Element)||e.target.closest(protectedSurface)||keyboardOpen())return;
- const t=e.touches[0];if(t.clientX<=24||t.clientX>=innerWidth-24)return;
- const owner=scrollOwner(e.target);if(!owner||scrollLimit(owner)<=0)return;
- gesture={origin:e.target,owner,id:t.identifier,x:t.clientX,y:t.clientY,extremeY:t.clientY,direction:0,recognized:false,position:owner.scrollTop,lastTime:0,lastMoveTime:0,lastAppliedY:t.clientY,retreatPeak:0,holdDelay:gestureHoldMs,sampleY:t.clientY,sampleTime:0,sampleDirection:0,sampleSpeed:0,contactTime:performance.now(),velocity:0,didHold:false,released:false};
-},{capture:true,passive:false});
-function handleMotion(g,x,y,event){
- if(gesture!==g||g.released)return;
- if(!ownerStillValid(g)||keyboardOpen()){stop();return;}
- const dy=y-g.y,dx=x-g.x;
- // Repouso curto. Uma sequência deliberadamente lenta mantém o movimento
- // proporcional enquanto chegam amostras coerentes, sem impor velocidade mínima.
- let nextHold=g.holdDelay,nextVelocity=g.velocity;
- const stepDirection=Math.sign(y-g.sampleY);
- if(stepDirection){
-  const now=performance.now(),sameDirection=g.sampleTime&&g.sampleDirection===stepDirection;
-  const dt=Math.max(8,now-(g.sampleTime||g.contactTime));
-  const speed=Math.abs(y-g.sampleY)*1000/dt;
-  nextVelocity=sameDirection?g.sampleSpeed*0.35+speed*0.65:speed;
-  nextHold=sameDirection?Math.min(gestureHoldCapMs,Math.max(gestureHoldMs,now-g.sampleTime+12)):gestureHoldMs;
-  g.sampleTime=now;g.sampleY=y;g.sampleDirection=stepDirection;g.sampleSpeed=nextVelocity;
- }
- if(!g.recognized){
-  if(Math.abs(dy)<gestureThreshold||Math.abs(dy)<Math.abs(dx)*1.25)return;
-  const selection=window.getSelection();if(selection&&!selection.isCollapsed&&selection.containsNode(g.origin,true)){stop();return;}
-  if(!event.cancelable){stop();return;}
-  event.preventDefault();g.recognized=true;g.direction=dy<0?1:-1;suppress=true;
-  cancelNavigation();const focused=document.activeElement;if(editor(focused))focused.blur();if(!planocIPhone)cancelNavigation();
-  g.owner.classList.add('planoc-gesture-active');g.position=g.owner.scrollTop;
- }else{
-  if(!event.cancelable){stop();return;}event.preventDefault();
- }
- // Cada avanço efetivo, mesmo de 1 px, reinicia o repouso; oscilações
- // que não avançam a fronteira reconhecida não impedem a continuidade.
- const retreat=g.direction*(y-g.extremeY);
- if(g.lastMoveTime&&retreat===0)return;
- if(retreat>0&&retreat<gestureReverse){
-  if(retreat<=EPS||retreat<=g.retreatPeak)return;
-  g.retreatPeak=retreat;
-  if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;
-  g.velocity=0;g.holdDelay=nextHold;g.lastMoveTime=g.lastTime=performance.now();scheduleGesture(g);return;
- }
- if(gestureFrame!==null)cancelAnimationFrame(gestureFrame);gestureFrame=null;
- g.velocity=nextVelocity;g.holdDelay=nextHold;g.lastMoveTime=g.lastTime=performance.now();
- if(retreat>=gestureReverse){g.direction=-g.direction;g.lastAppliedY=g.extremeY;}
- g.retreatPeak=0;
- const delta=g.lastAppliedY-y;g.lastAppliedY=g.extremeY=y;
- if(Math.abs(g.owner.scrollTop-g.position)>EPS)g.position=g.owner.scrollTop;
- g.position=Math.max(0,Math.min(scrollLimit(g.owner),g.position+delta));
- applyPosition(g);scheduleGesture(g);
-}
-// No iPhone apenas o fluxo Touch controla a sessão inteira.
-if(!planocIPhone){
-window.addEventListener('pointermove',e=>{const g=gesture;if(g&&e.pointerType==='touch'&&e.isPrimary&&e.cancelable)handleMotion(g,e.clientX,e.clientY,e);},{capture:true,passive:false});
-document.addEventListener('pointercancel',e=>{if(e.pointerType==='touch'&&e.isPrimary)stop();},{passive:true});
-document.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&e.isPrimary&&gesture?.recognized)finishContact(gesture);},{passive:true});
-}
-window.addEventListener('touchmove',e=>{
- const g=gesture;if(!g)return;
- if(e.touches.length!==1||!ownerStillValid(g)||keyboardOpen()){stop();return;}
- const t=e.touches[0];if(t.identifier!==g.id){stop();return;}
- handleMotion(g,t.clientX,t.clientY,e);
-},{capture:true,passive:false});
-document.addEventListener('touchend',e=>{const g=gesture,recognized=g?.recognized||suppress;if(g&&!g.released)finishContact(g);if(recognized&&e.cancelable)e.preventDefault();},{passive:false});
-document.addEventListener('touchcancel',stop,{passive:true});
-document.addEventListener('contextmenu',e=>{if(gesture?.recognized&&e.cancelable)e.preventDefault();},{capture:true});
-document.addEventListener('click',e=>{if(suppress&&e.detail!==0&&(e.sourceCapabilities?.firesTouchEvents||e.pointerType==='touch')){e.preventDefault();e.stopImmediatePropagation();suppress=false;return;}stop();},true);
-document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End','Enter',' ','Escape','Tab'].includes(e.key))stop();},true);
-document.addEventListener('focusin',stop,true);
-window.addEventListener('wheel',stop,{passive:true,capture:true});
-document.addEventListener('toggle',stop,true);
-const observer=new MutationObserver(()=>{if(gesture&&!ownerStillValid(gesture))stop();});observer.observe(document.body,{attributes:true,childList:true,subtree:true,attributeFilter:['open','hidden','style','class','inert']});
-window.addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 // E14 — retorno contextual; preserva o contrato anterior e não encerra o aplicativo.
 const previous=window.AppInternalNavigation;
 let returning=false,resultOrigin=null;
@@ -2718,7 +2728,7 @@ function clearResultOrigin(){resultOrigin=null;}
 document.addEventListener('planoc:result-navigation-clear',clearResultOrigin);
 document.addEventListener('click',e=>{if(e.target.closest?.('.planoc-top-arrow')){clearResultOrigin();cancelNavigation();}},true);
 function backAction(){if(returning)return null;if(help.open)return 'help';if(window.PlanocFieldNavigation?.canGoBack())return 'field';if(previous?.canGoBack?.())return 'previous';if(editor(document.activeElement)||document.activeElement?.matches('select,#btnCalcularRodape'))return null;const y=resultBackPosition();if(y!==null&&Math.abs(window.scrollY-y)>EPS)return 'result';return window.scrollY>EPS?'title':null;}
-window.AppInternalNavigation=Object.freeze({canGoBack(){return backAction()!==null;},goBack(){const action=backAction();if(!action)return false;returning=true;try{stop();cancelNavigation();if(action==='help')return helpBack();if(action==='field')return window.PlanocFieldNavigation.goBack();if(action==='previous')return !!previous.goBack();const focused=document.activeElement;
+window.AppInternalNavigation=Object.freeze({canGoBack(){return backAction()!==null;},goBack(){const action=backAction();if(!action)return false;returning=true;try{cancelNavigation();if(action==='help')return helpBack();if(action==='field')return window.PlanocFieldNavigation.goBack();if(action==='previous')return !!previous.goBack();const focused=document.activeElement;
 const y=action==='result'?resultBackPosition():0;
 clearResultOrigin();
 if(focused&& (help.contains(focused)||action==='result'&&focused.closest?.('#resultados')))focused.blur();
@@ -2732,7 +2742,7 @@ window.scrollTo({top:y,behavior:'instant'});return Math.abs(window.scrollY-y)<=E
 'use strict';
 const fields='#peso,#faixa,#perdasExtras,#especial,#diurese';
 const vv=window.visualViewport, reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let job=null,frame=0,settle=0,down=null;
+let job=null,frame=0,settle=0;
 const eligible=el=>el instanceof HTMLElement&&el.matches(fields)&&!el.disabled&&!el.readOnly&&el.getClientRects().length>0;
 const vk=navigator.virtualKeyboard;
 const geom=()=>{const k=vk?.boundingRect;return {top:vv?.offsetTop||0,height:vv?.height||innerHeight,width:vv?.width||innerWidth,scale:vv?.scale||1,layoutHeight:innerHeight,layoutWidth:innerWidth,keyHeight:k?.height||0,keyTop:k?.y||0};};
@@ -2808,11 +2818,10 @@ if(planocIPhone){
  document.addEventListener('touchstart',e=>{if(job&&!job.el.contains(e.target))stop();},{capture:true,passive:true});
  document.addEventListener('touchcancel',stop,{capture:true,passive:true});
 }else{
-document.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,target:e.target};if(job&&!job.el.contains(e.target))stop();},{capture:true,passive:true});
-document.addEventListener('pointermove',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>8){stop();down=null;}},{capture:true,passive:true});
-document.addEventListener('pointerup',()=>{down=null;},{capture:true,passive:true});
-document.addEventListener('pointercancel',()=>{down=null;stop();},{capture:true,passive:true});
+document.addEventListener('pointerdown',e=>{if(job&&!job.el.contains(e.target))stop();},{capture:true,passive:true});
+document.addEventListener('pointercancel',()=>{stop();},{capture:true,passive:true});
 }
+// O toque apenas cancela o enquadramento automático do campo.
 document.addEventListener('touchmove',()=>stop(),{capture:true,passive:true});
 document.addEventListener('click',e=>{if(eligible(e.target)&&document.activeElement===e.target&&!job)begin(e.target);},{passive:true});
 window.addEventListener('wheel',stop,{capture:true,passive:true});
@@ -2825,7 +2834,6 @@ window.addEventListener('pagehide',stop);document.addEventListener('visibilitych
 
 <style>
 #planocExternalConfirm{max-width:min(90vw,28rem);border:0;border-radius:12px;padding:20px;box-shadow:0 8px 32px #0004;font:inherit;color:var(--text);background:var(--surface)}
-#planocExternalConfirm,#planocExternalConfirm :where(p,div,button){touch-action:pan-x pinch-zoom;}
 #planocExternalConfirm::backdrop{background:#0008}
 #planocExternalConfirm p{margin:0 0 20px;line-height:1.45}
 #planocExternalConfirm .external-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
