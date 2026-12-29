@@ -542,7 +542,7 @@
    .planoc-references a{overflow-wrap:anywhere;color:var(--accent)}
    @media(max-width:420px){.planoc-bottom-actions button{min-width:0;flex:1}.planoc-top-actions{flex-wrap:wrap}}
 
-html{scroll-behavior:smooth;scroll-padding-top:16px}
+html{scroll-padding-top:16px}
  /* Padronização visual Apgar/Preparo — sem alterações na lógica clínica */
 body{background:var(--bg);padding:24px 16px 48px}
 .wrap{max-width:980px;padding:0;display:flex;flex-direction:column;gap:20px}
@@ -1988,6 +1988,9 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
    }
 
    document.addEventListener("planoc:help-navigation", cancelResultNavigation);
+   for (const type of ['pointerdown','touchstart']) {
+    window.addEventListener(type,cancelResultNavigation,{capture:true,passive:true});
+   }
 
    function showExpansionResult(origin) {
     cancelResultNavigation();
@@ -2005,7 +2008,7 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
       document.dispatchEvent(new CustomEvent('planoc:result-navigation',{detail:{origin,target}}));
      }
      button.focus({ preventScroll: true });
-     target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth', block: 'start' });
+     if(Math.abs(destination-window.scrollY)>1)window.scrollTo({top:destination,behavior:'instant'});
     }, 0);
    }
 
@@ -2533,7 +2536,6 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
      if (document.visibilityState === 'hidden') saveUserState();
     });
     window.addEventListener('pagehide', saveUserState);
-    window.addEventListener('scroll', deferSaveUserState, { passive: true });
    }
 
    document.addEventListener('DOMContentLoaded', init);
@@ -2541,7 +2543,7 @@ window.PlanoCAndroidText.select(window.PlanoCAndroidText.initialLocale(),false);
   })();
  </script>
 
-<script>document.querySelectorAll('.planoc-top-arrow').forEach(function(button){button.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});});</script>
+<script>document.querySelectorAll('.planoc-top-arrow').forEach(function(button){button.addEventListener('click',function(){window.scrollTo({top:0,behavior:'instant'});});});</script>
 <script>
 /* Comandos superiores de navegação. Não altera resultados nem apaga dados. */
 (function () {
@@ -2640,6 +2642,7 @@ window.addEventListener('orientationchange',onResize);
 // Uma intervenção manual dispensa o reenquadramento posterior da referência.
 function clearReference(){reference=null;++generation;}
 document.addEventListener('pointerdown',clearReference,{capture:true,passive:true});
+document.addEventListener('touchstart',clearReference,{capture:true,passive:true});
 window.addEventListener('wheel',cancelNavigation,{capture:true,passive:true});
 window.addEventListener('keydown',e=>{
  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageUp','PageDown','Home','End','Enter',' ','Escape','Tab'].includes(e.key))cancelNavigation();
@@ -2814,15 +2817,12 @@ function resize(e){
 window.PlanocFocusViewport=Object.freeze({enframe:begin});
 document.addEventListener('focusin',e=>{if(!eligible(e.target))stop();else begin(e.target);});
 document.addEventListener('focusout',e=>{if(job?.el===e.target)stop();});
-if(planocIPhone){
- document.addEventListener('touchstart',e=>{if(job&&!job.el.contains(e.target))stop();},{capture:true,passive:true});
- document.addEventListener('touchcancel',stop,{capture:true,passive:true});
-}else{
-document.addEventListener('pointerdown',e=>{if(job&&!job.el.contains(e.target))stop();},{capture:true,passive:true});
-document.addEventListener('pointercancel',()=>{stop();},{capture:true,passive:true});
-}
-// O toque apenas cancela o enquadramento automático do campo.
-document.addEventListener('touchmove',()=>stop(),{capture:true,passive:true});
+// P02: cancelar o enquadramento no primeiro contato, inclusive no próprio campo.
+// O navegador conduz todo o arrasto. Nenhuma coordenada ou distância é lida.
+document.addEventListener('pointerdown',stop,{capture:true,passive:true});
+document.addEventListener('touchstart',stop,{capture:true,passive:true});
+document.addEventListener('pointercancel',stop,{capture:true,passive:true});
+document.addEventListener('touchcancel',stop,{capture:true,passive:true});
 document.addEventListener('click',e=>{if(eligible(e.target)&&document.activeElement===e.target&&!job)begin(e.target);},{passive:true});
 window.addEventListener('wheel',stop,{capture:true,passive:true});
 document.addEventListener('keydown',e=>{if(['PageUp','PageDown','Home','End','ArrowUp','ArrowDown'].includes(e.key)&&!eligible(e.target))stop();},true);
